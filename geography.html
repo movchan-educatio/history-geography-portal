@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/webp" href="logo-192.webp">
   <meta name="theme-color" content="#071e30">
   <title>Географія — Освітній портал Сергія Мовчана</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -185,6 +186,8 @@
 <script type="module" src="portal-score-v23-6.js"></script>
   <link rel="stylesheet" href="v30-stability.css?v=30">
   <link rel="stylesheet" href="unified-header.css?v=2">
+<link rel="stylesheet" href="final-theme.css?v=1">
+  <link rel="stylesheet" href="assets/phosphor/style.css">
 </head>
 <body class="geography-page">
 
@@ -198,9 +201,10 @@
       <ul>
         <li><a href="history.html">Історія</a></li>
         <li><a href="geography.html" class="active">Географія</a></li>
-        <li><a href="nmt.html">НМТ</a></li>
-        <li><a href="historical-duel.html">Дуель</a></li>
-        <li><a href="methodology.html">Методична</a></li>
+        <li><a href="nmt.html">НМТ довідник</a></li>
+        <li><a href="tests.html">Тести</a></li>
+        <li><a href="historical-duel.html">Історична дуель</a></li>
+        <li><a href="methodology.html">Методична скарбничка</a></li>
       </ul>
     </nav>
   </header>
@@ -208,17 +212,21 @@
   <!-- Основний контент -->
   <main class="main-container" style="padding: 40px 20px; max-width: 1100px; margin: 0 auto;">
     
-    <h1 style="text-align: center; font-size: 36px; font-weight: 800; color: #1e293b; margin-bottom: 10px;">
-      🌍 Географія
-    </h1>
-    <p style="color: #64748b; text-align: center; font-size: 16px; margin-bottom: 40px;">
-      Наука про Землю, її природу, населення та господарство. Розгортайте блоки нижче, щоб поринути в системне вивчення фундаментальних тем.
-    </p>
+    <div class="page-header">
+      <span class="page-kicker"><i class="ph ph-globe-hemisphere-west" aria-hidden="true"></i> Навчальний розділ</span>
+      <h1>Географія: планета, яку варто зрозуміти</h1>
+      <p>Наука про Землю, її природу, населення та господарство. Розгортайте блоки нижче, щоб поринути в системне вивчення фундаментальних тем.</p>
+      <div class="page-header-meta">
+        <span><i class="ph ph-stack"></i> 21 навчальна тема</span>
+        <span><i class="ph ph-globe-hemisphere-west"></i> Від літосфери до країн світу</span>
+        <span><i class="ph ph-map-pin-line"></i> Карти, схеми та тести</span>
+      </div>
+    </div>
 
     <!-- ВСТУПНИЙ БЛОК -->
     <div class="info-card" style="border-top: 5px solid #059669; padding: 30px; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-bottom: 40px;">
       <h2 style="font-size: 24px; color: #1e293b; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
-        <span>🧭</span> Що таке географія та чому без неї не обійтися в реальному житті?
+        <span><i class="ph ph-compass" aria-hidden="true"></i></span> Що таке географія та чому без неї не обійтися в реальному житті?
       </h2>
       <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 15px;">
         <strong>Географія</strong> (від грецького <em>geo</em> — Земля і <em>grapho</em> — пишу) — це унікальна фундаментальна наука, яка вивчає географічну оболонку Землі, просторову структуру природних і суспільних систем, закономірності розміщення матеріальних і духовних ресурсів, населення та світового господарства.
@@ -231,8 +239,8 @@
     <!-- Тема 1 -->
     <div class="accordion-card" style="border-top: 4px solid #059669;">
       <div class="accordion-header" onclick="toggleAccordion(this)">
-        <h3><span>🗺️</span> Географічна карта як особливе джерело знань про Землю: масштаби, проєкції, умовні знаки</h3>
-        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+        <h3><span><i class="ph ph-map-trifold" aria-hidden="true"></i></span> Географічна карта як особливе джерело знань про Землю: масштаби, проєкції, умовні знаки</h3>
+        <i class="ph ph-caret-down accordion-icon"></i>
       </div>
       <div class="accordion-content">
         <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 12px;">
@@ -250,7 +258,7 @@
           Важливим елементом є <strong>масштаб</strong> (чисельний, іменований, лінійний), що визначає ступінь зменшення довжин. А система умовних знаків (контурні, лінійні, позамасштабні та якісні фонові) перетворює карту на універсальну інформаційну модель простору.
         </p>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/TDMJoc8oHJs" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/TDMJoc8oHJs" allowfullscreen></iframe>
         </div>
         <div class="quiz-container" data-theme-id="geo_theme_1"></div>
       </div>
@@ -259,8 +267,8 @@
     <!-- Тема 2 -->
     <div class="accordion-card" style="border-top: 4px solid #059669;">
       <div class="accordion-header" onclick="toggleAccordion(this)">
-        <h3><span>🌐</span> Земля як планета Сонячної системи: рухи Землі та їх географічні наслідки</h3>
-        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+        <h3><span><i class="ph ph-globe" aria-hidden="true"></i></span> Земля як планета Сонячної системи: рухи Землі та їх географічні наслідки</h3>
+        <i class="ph ph-caret-down accordion-icon"></i>
       </div>
       <div class="accordion-content">
         <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 12px;">
@@ -273,7 +281,7 @@
           2. <strong>Річний рух навколо Сонця:</strong> орбіта довжиною 940 млн км простягається зі швидкістю близько 30 км/с. Оскільки вісь Землі нахилена до площини орбіти під кутом <strong>66,5°</strong>, під час руху кут падіння сонячних променів на земну поверхню постійно змінюється. Це викликає <strong>зміну пір року</strong>, утворення днів рівнодення (21.03, 23.09) і сонцестояння (22.06, 22.12), а також поділ планети на теплові пояси.
         </p>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/1PVAiJniwbc" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/1PVAiJniwbc" allowfullscreen></iframe>
         </div>
         <div class="quiz-container" data-theme-id="geo_theme_2"></div>
       </div>
@@ -282,8 +290,8 @@
     <!-- Тема 3 -->
     <div class="accordion-card" style="border-top: 4px solid #059669;">
       <div class="accordion-header" onclick="toggleAccordion(this)">
-        <h3><span>⛏️</span> Літосфера та рельєф Землі: тектоніка літосферних плит, землетруси та вулканізм</h3>
-        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+        <h3><span><i class="ph ph-shovel" aria-hidden="true"></i></span> Літосфера та рельєф Землі: тектоніка літосферних плит, землетруси та вулканізм</h3>
+        <i class="ph ph-caret-down accordion-icon"></i>
       </div>
       <div class="accordion-content">
         <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 12px;">
@@ -298,7 +306,7 @@
           Формування рельєфу є результатом безперервної боротьби <strong>ендогенних процесів</strong> (тектонічні рухи, магматизм, землетруси, що створюють великі нерівності) та <strong>екзогенних процесів</strong> (вивітрювання, дія текучих вод, льодовиків, вітру, підземних вод, які згладжують і руйнують рельєф).
         </p>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/as7mjj-GGug" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/as7mjj-GGug" allowfullscreen></iframe>
         </div>
         <div class="quiz-container" data-theme-id="geo_theme_3"></div>
       </div>
@@ -307,8 +315,8 @@
     <!-- Тема 4 -->
     <div class="accordion-card" style="border-top: 4px solid #059669;">
       <div class="accordion-header" onclick="toggleAccordion(this)">
-        <h3><span>🌦️</span> Атмосфера: тепловий режим, атмосферний тиск, вітри, погода та клімат</h3>
-        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+        <h3><span><i class="ph ph-cloud-rain" aria-hidden="true"></i></span> Атмосфера: тепловий режим, атмосферний тиск, вітри, погода та клімат</h3>
+        <i class="ph ph-caret-down accordion-icon"></i>
       </div>
       <div class="accordion-content">
         <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 12px;">
@@ -326,7 +334,7 @@
           Погода — це миттєвий стан тропосфери в певній точці, тоді як <strong>клімат</strong> — багаторічний режим погоди, що формується під дією географічної широти, циркуляції атмосфери та підстильної поверхні.
         </p>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/JeQvRKH2528" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/JeQvRKH2528" allowfullscreen></iframe>
         </div>
         <div class="quiz-container" data-theme-id="geo_theme_4"></div>
       </div>
@@ -335,8 +343,8 @@
     <!-- Тема 5 -->
     <div class="accordion-card" style="border-top: 4px solid #059669;">
       <div class="accordion-header" onclick="toggleAccordion(this)">
-        <h3><span>🌊</span> Гідросфера: світовий океан, води суші та глобальний кругообіг води в природі</h3>
-        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+        <h3><span><i class="ph ph-waves" aria-hidden="true"></i></span> Гідросфера: світовий океан, води суші та глобальний кругообіг води в природі</h3>
+        <i class="ph ph-caret-down accordion-icon"></i>
       </div>
       <div class="accordion-content">
         <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 12px;">
@@ -349,7 +357,7 @@
           <strong>Глобальний кругообіг води (влагообіг)</strong> пов'язує всі компоненти гідросфери. Під дією сонячної енергії вода випаровується з поверхні океанів і суші, переноситься вітрами в атмосфері, випадає у вигляді опадів та повертається до океану через поверхневий і підземний стік річок.
         </p>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/X_nTUpPpp7c" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/X_nTUpPpp7c" allowfullscreen></iframe>
         </div>
         <div class="quiz-container" data-theme-id="geo_theme_5"></div>
       </div>
@@ -358,8 +366,8 @@
     <!-- Тема 6 -->
     <div class="accordion-card" style="border-top: 4px solid #059669;">
       <div class="accordion-header" onclick="toggleAccordion(this)">
-        <h3><span>🌿</span> Біосфера та географічна оболонка: закономірності цілісності та широтна зональність</h3>
-        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+        <h3><span><i class="ph ph-plant" aria-hidden="true"></i></span> Біосфера та географічна оболонка: закономірності цілісності та широтна зональність</h3>
+        <i class="ph ph-caret-down accordion-icon"></i>
       </div>
       <div class="accordion-content">
         <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 12px;">
@@ -378,7 +386,7 @@
           Основні природні зони суші включають арктичні пустелі, тундру, тайгу, мішані й широколисті ліси, лісостепи, степи, савани та вологі екваторіальні ліси.
         </p>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/qqSckCQaCFQ" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/qqSckCQaCFQ" allowfullscreen></iframe>
         </div>
         <div class="quiz-container" data-theme-id="geo_theme_6"></div>
       </div>
@@ -387,8 +395,8 @@
     <!-- Тема 7 -->
     <div class="accordion-card" style="border-top: 4px solid #059669;">
       <div class="accordion-header" onclick="toggleAccordion(this)">
-        <h3><span>🌍</span> Материки та океани: загальна фізико-географічна характеристика планети</h3>
-        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+        <h3><span><i class="ph ph-globe-hemisphere-east" aria-hidden="true"></i></span> Материки та океани: загальна фізико-географічна характеристика планети</h3>
+        <i class="ph ph-caret-down accordion-icon"></i>
       </div>
       <div class="accordion-content">
         <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 12px;">
@@ -401,7 +409,7 @@
           Океани (Тихий, Атлантичний, Індійський, Північний Льодовитий та Південний) утворюють єдину водну систему з різною солоністю, системою течій і рельєфом дна (шельф, материковий схил, ложе океану з глибоководними жолобами та серединно-океанічними хребтами).
         </p>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/dQtOr3kHf-Y" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/dQtOr3kHf-Y" allowfullscreen></iframe>
         </div>
         <div class="quiz-container" data-theme-id="geo_theme_7"></div>
       </div>
@@ -410,8 +418,8 @@
     <!-- Тема 8 -->
     <div class="accordion-card" style="border-top: 4px solid #059669;">
       <div class="accordion-header" onclick="toggleAccordion(this)">
-        <h3><span>🇺🇦</span> Фізична географія України: тектонічна будова, рельєф, корисні копалини</h3>
-        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+        <h3><span><i class="ph ph-flag" aria-hidden="true"></i></span> Фізична географія України: тектонічна будова, рельєф, корисні копалини</h3>
+        <i class="ph ph-caret-down accordion-icon"></i>
       </div>
       <div class="accordion-content">
         <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 12px;">
@@ -424,7 +432,7 @@
           Надра України багаті на корисні копалини: залізні руди (Криворізький, Кременчуцький та Білозерський басейни), марганцеві руди (Нікопольський басейн), кам'яне і буре вугілля (Донецький і Львівсько-Волинський басейни), нафту і газ (Дніпровсько-Донецька та Карпатська нафтогазоносні провінції), а також родовища титану, урану, сірки та будівельних матеріалів.
         </p>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/CXOp5abwKiI" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/CXOp5abwKiI" allowfullscreen></iframe>
         </div>
         <div class="quiz-container" data-theme-id="geo_theme_8"></div>
       </div>
@@ -433,8 +441,8 @@
     <!-- Тема 9 -->
     <div class="accordion-card" style="border-top: 4px solid #059669;">
       <div class="accordion-header" onclick="toggleAccordion(this)">
-        <h3><span>🌡️</span> Клімат і водні ресурси України: річки, озера, водосховища та кліматичні умови</h3>
-        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+        <h3><span><i class="ph ph-thermometer" aria-hidden="true"></i></span> Клімат і водні ресурси України: річки, озера, водосховища та кліматичні умови</h3>
+        <i class="ph ph-caret-down accordion-icon"></i>
       </div>
       <div class="accordion-content">
         <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 12px;">
@@ -447,10 +455,10 @@
           Озерна мережа представлена заплавними, лиманними (на узбережжі Чорного моря) та гірськими озерми (наприклад, Синєвир у Карпатах). Водні ресурси країни потребують охорони через обмеженість місцевого стоку порівняно з потребами промисловості й агрокомплексу.
         </p>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/P_uSVeWgSjg" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/P_uSVeWgSjg" allowfullscreen></iframe>
         </div>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/Kjd9UfDqdxs" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/Kjd9UfDqdxs" allowfullscreen></iframe>
         </div>
         <div class="quiz-container" data-theme-id="geo_theme_9"></div>
       </div>
@@ -459,8 +467,8 @@
     <!-- Тема 10 -->
     <div class="accordion-card" style="border-top: 4px solid #059669;">
       <div class="accordion-header" onclick="toggleAccordion(this)">
-        <h3><span>🌳</span> Природні комплекси України: ландшафти, ґрунти, рослинний і тваринний світ</h3>
-        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+        <h3><span><i class="ph ph-tree" aria-hidden="true"></i></span> Природні комплекси України: ландшафти, ґрунти, рослинний і тваринний світ</h3>
+        <i class="ph ph-caret-down accordion-icon"></i>
       </div>
       <div class="accordion-content">
         <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 12px;">
@@ -475,7 +483,7 @@
           У Карпатах і Кримських горах чітко виражена <strong>висотна поясність</strong> (від лісових поясів до субальпійських лук — полонин і яйлин). Для збереження ландшафтів функціонують біосферні (Асканія-Нова, Чорноморський, Карпатський, Дунайський) та природні заповідники, національні природні парки.
         </p>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/8RrMvtxB9BA" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/8RrMvtxB9BA" allowfullscreen></iframe>
         </div>
         <div class="quiz-container" data-theme-id="geo_theme_10"></div>
       </div>
@@ -484,8 +492,8 @@
     <!-- Тема 11 -->
     <div class="accordion-card" style="border-top: 4px solid #059669;">
       <div class="accordion-header" onclick="toggleAccordion(this)">
-        <h3><span>👥</span> Населення України та світу: демографічні процеси, міграції, урбанізація</h3>
-        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+        <h3><span><i class="ph ph-users-three" aria-hidden="true"></i></span> Населення України та світу: демографічні процеси, міграції, урбанізація</h3>
+        <i class="ph ph-caret-down accordion-icon"></i>
       </div>
       <div class="accordion-content">
         <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 12px;">
@@ -498,7 +506,7 @@
           Демографічна ситуація в Україні складна: спостерігається депопуляція (перевищення смертності над народжуваністю) та деформація вікової структури. Повномасштабна війна спричинила масові внутрішні міграції та виїзд мільйонів українців за кордон, що докорінно змінило географію розселення та трудові ресурси держави.
         </p>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/myqQP2mcuNA" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/myqQP2mcuNA" allowfullscreen></iframe>
         </div>
         <div class="quiz-container" data-theme-id="geo_theme_11"></div>
       </div>
@@ -507,8 +515,8 @@
     <!-- Тема 12 -->
     <div class="accordion-card" style="border-top: 4px solid #059669;">
       <div class="accordion-header" onclick="toggleAccordion(this)">
-        <h3><span>🏭</span> Загальна характеристика світового господарства: первинний, вторинний і третинний сектори</h3>
-        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+        <h3><span><i class="ph ph-factory" aria-hidden="true"></i></span> Загальна характеристика світового господарства: первинний, вторинний і третинний сектори</h3>
+        <i class="ph ph-caret-down accordion-icon"></i>
       </div>
       <div class="accordion-content">
         <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 12px;">
@@ -523,10 +531,10 @@
           У постіндустріальних країнах формується додатковий <strong>четвертинний сектор</strong>, що охоплює наукові дослідження, високі технології, ІТ-індустрію та управління інформаційними потоками.
         </p>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/N2yRHx5x8Ak" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/N2yRHx5x8Ak" allowfullscreen></iframe>
         </div>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/7MJz0UXEwuM" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/7MJz0UXEwuM" allowfullscreen></iframe>
         </div>
         <div class="quiz-container" data-theme-id="geo_theme_12"></div>
       </div>
@@ -535,8 +543,8 @@
     <!-- Тема 13 -->
     <div class="accordion-card" style="border-top: 4px solid #059669;">
       <div class="accordion-header" onclick="toggleAccordion(this)">
-        <h3><span>⚡</span> Електроенергетика та промисловість світу й України</h3>
-        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+        <h3><span><i class="ph ph-lightning" aria-hidden="true"></i></span> Електроенергетика та промисловість світу й України</h3>
+        <i class="ph ph-caret-down accordion-icon"></i>
       </div>
       <div class="accordion-content">
         <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 12px;">
@@ -552,10 +560,10 @@
           В Україні основу генерації становить атомна енергетика (Рівненська, Хмельницька, Південноукраїнська АЕС), яка тісно доповнюється гідроелектростанціями та об'єктами зеленої енергетики в єдиній європейській енергосистемі.
         </p>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/5lXuVrUEDZ4" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/5lXuVrUEDZ4" allowfullscreen></iframe>
         </div>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/eEaziYTJMEY" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/eEaziYTJMEY" allowfullscreen></iframe>
         </div>
         <div class="quiz-container" data-theme-id="geo_theme_13"></div>
       </div>
@@ -564,8 +572,8 @@
     <!-- Тема 14 -->
     <div class="accordion-card" style="border-top: 4px solid #059669;">
       <div class="accordion-header" onclick="toggleAccordion(this)">
-        <h3><span>🌾</span> Сільське господарство та агропромисловий комплекс (АПК)</h3>
-        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+        <h3><span><i class="ph ph-plant" aria-hidden="true"></i></span> Сільське господарство та агропромисловий комплекс (АПК)</h3>
+        <i class="ph ph-caret-down accordion-icon"></i>
       </div>
       <div class="accordion-content">
         <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 12px;">
@@ -578,10 +586,10 @@
           Завдяки унікальним українським чорноземам та високому рівню інтенсифікації виробництва Україна є глобальним лідером з експорту зернових та олійних культур (соняшникова олія), відіграючи ключову роль у продовольчій безпеці планети.
         </p>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/qKMljY0yuDo" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/qKMljY0yuDo" allowfullscreen></iframe>
         </div>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/CHR7c0cGYBc" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/CHR7c0cGYBc" allowfullscreen></iframe>
         </div>
         <div class="quiz-container" data-theme-id="geo_theme_14"></div>
       </div>
@@ -590,8 +598,8 @@
     <!-- Тема 15 -->
     <div class="accordion-card" style="border-top: 4px solid #059669;">
       <div class="accordion-header" onclick="toggleAccordion(this)">
-        <h3><span>🚆</span> Транспорт і міжнародні економічні відносини: транспортні коридори та глобалізація</h3>
-        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+        <h3><span><i class="ph ph-train" aria-hidden="true"></i></span> Транспорт і міжнародні економічні відносини: транспортні коридори та глобалізація</h3>
+        <i class="ph ph-caret-down accordion-icon"></i>
       </div>
       <div class="accordion-content">
         <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 12px;">
@@ -604,13 +612,13 @@
           Через Україну проходять важливі міжнародні транспортні коридори (наприклад, Pan-European corridors), що зв'язують країни Європейського Союзу з Азією та Близьким Сходом.
         </p>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/I8jjE1_yeJY" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/I8jjE1_yeJY" allowfullscreen></iframe>
         </div>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/4UCMMIrXClI" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/4UCMMIrXClI" allowfullscreen></iframe>
         </div>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/nOgMA1QcYlM" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/nOgMA1QcYlM" allowfullscreen></iframe>
         </div>
         <div class="quiz-container" data-theme-id="geo_theme_15"></div>
       </div>
@@ -619,8 +627,8 @@
     <!-- Тема 16 -->
     <div class="accordion-card" style="border-top: 4px solid #059669;">
       <div class="accordion-header" onclick="toggleAccordion(this)">
-        <h3><span>🏛️</span> Політична карта світу: форми правління, державний устрій та міжнародні організації</h3>
-        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+        <h3><span><i class="ph ph-bank" aria-hidden="true"></i></span> Політична карта світу: форми правління, державний устрій та міжнародні організації</h3>
+        <i class="ph ph-caret-down accordion-icon"></i>
       </div>
       <div class="accordion-content">
         <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 12px;">
@@ -637,7 +645,7 @@
           Для врегулювання глобальних проблем і безпеки держави створюють міжнародні організації: глобальні (ООН, Світовий банк) та регіональні (Європейський Союз, НАТО, Рада Європи).
         </p>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/21MLy6o5oPk" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/21MLy6o5oPk" allowfullscreen></iframe>
         </div>
         <div class="quiz-container" data-theme-id="geo_theme_16"></div>
       </div>
@@ -646,8 +654,8 @@
     <!-- Тема 17 -->
     <div class="accordion-card" style="border-top: 4px solid #059669;">
       <div class="accordion-header" onclick="toggleAccordion(this)">
-        <h3><span>🇪🇺</span> Регіони та країни світу: Європа та Азія — політико-географічний огляд</h3>
-        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+        <h3><span><i class="ph ph-flag" aria-hidden="true"></i></span> Регіони та країни світу: Європа та Азія — політико-географічний огляд</h3>
+        <i class="ph ph-caret-down accordion-icon"></i>
       </div>
       <div class="accordion-content">
         <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 12px;">
@@ -657,10 +665,10 @@
           <strong>Азія</strong> — найбільша частина світу за площею та населенням. Вона поділяється на Східну (Китай, Японія, Південна Корея — світові центри інновацій і промисловості), Південну (Індія — центр швидкого демографічного та економічного зростання), Південно-Східну, Південно-Західну (регіон нафтовидобутку) та Центральну Азію.
         </p>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/IK0_oLrJfps" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/IK0_oLrJfps" allowfullscreen></iframe>
         </div>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/LqPP_KmS5po" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/LqPP_KmS5po" allowfullscreen></iframe>
         </div>
         <div class="quiz-container" data-theme-id="geo_theme_17"></div>
       </div>
@@ -669,8 +677,8 @@
     <!-- Тема 18 -->
     <div class="accordion-card" style="border-top: 4px solid #059669;">
       <div class="accordion-header" onclick="toggleAccordion(this)">
-        <h3><span>🌎</span> Америка, Африка та Австралія: особливості економічного та соціального розвитку</h3>
-        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+        <h3><span><i class="ph ph-globe-hemisphere-west" aria-hidden="true"></i></span> Америка, Африка та Австралія: особливості економічного та соціального розвитку</h3>
+        <i class="ph ph-caret-down accordion-icon"></i>
       </div>
       <div class="accordion-content">
         <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 12px;">
@@ -680,13 +688,13 @@
           <strong>Африка</strong> володіє колосальними запасами мінеральної сировини (золото, алмази, нафта, уран), але бореться зі структурними економічними та соціальними проблемами. <strong>Австралія та Океанія</strong> утворюють унікальний економічний регіон із високопродуктивним фермерським тваринництвом і гірничою промисловістю Австралійського Союзу.
         </p>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/UYcygz2MhN0" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/UYcygz2MhN0" allowfullscreen></iframe>
         </div>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/MH4JZqpPZSc" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/MH4JZqpPZSc" allowfullscreen></iframe>
         </div>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/Ac95M5jUNpI" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/Ac95M5jUNpI" allowfullscreen></iframe>
         </div>
         <div class="quiz-container" data-theme-id="geo_theme_18"></div>
       </div>
@@ -695,8 +703,8 @@
     <!-- Тема 19 -->
     <div class="accordion-card" style="border-top: 4px solid #059669;">
       <div class="accordion-header" onclick="toggleAccordion(this)">
-        <h3><span>♻️</span> Екологічні проблеми планети та сталий розвиток суспільства</h3>
-        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+        <h3><span><i class="ph ph-recycle" aria-hidden="true"></i></span> Екологічні проблеми планети та сталий розвиток суспільства</h3>
+        <i class="ph ph-caret-down accordion-icon"></i>
       </div>
       <div class="accordion-content">
         <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 12px;">
@@ -706,7 +714,7 @@
           Для подолання цих загроз ООН проголосила концепцію <strong>сталого розвитку</strong> (sustainable development). Вона передбачає задоволення потреб теперішніх поколінь без загрози для можливості майбутніх поколінь задовольняти власні потреби, що вимагає переходу до циркулярної економіки, де ресурси переробляються та використовуються повторно.
         </p>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/jSu8O7O4q9M" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/jSu8O7O4q9M" allowfullscreen></iframe>
         </div>
         <div class="quiz-container" data-theme-id="geo_theme_19"></div>
       </div>
@@ -715,8 +723,8 @@
     <!-- Тема 20 -->
     <div class="accordion-card" style="border-top: 4px solid #059669;">
       <div class="accordion-header" onclick="toggleAccordion(this)">
-        <h3><span>🛰️</span> Сучасні геоінформаційні системи (ГІС) та дистанційне зондування Землі</h3>
-        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+        <h3><span><i class="ph ph-broadcast" aria-hidden="true"></i></span> Сучасні геоінформаційні системи (ГІС) та дистанційне зондування Землі</h3>
+        <i class="ph ph-caret-down accordion-icon"></i>
       </div>
       <div class="accordion-content">
         <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 12px;">
@@ -726,9 +734,29 @@
           ГІС інтегрують цифрові карти з масивами баз даних, дозволяючи аналізувати просторові закономірності. Це критично важливо для навігації (GPS/GNSS), управління міським господарством (Smart City), точного землеробства (precision agriculture) та вирішення завдань безпеки й оборони.
         </p>
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/sxR2sD7puB0" allowfullscreen></iframe>
+          <iframe loading="lazy" data-src="https://www.youtube.com/embed/sxR2sD7puB0" allowfullscreen></iframe>
         </div>
         <div class="quiz-container" data-theme-id="geo_theme_20"></div>
+      </div>
+    </div>
+
+    <!-- Тема 21 -->
+    <div class="accordion-card" style="border-top: 4px solid #059669;" id="theme-21">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <h3><span><i class="ph ph-database" aria-hidden="true"></i></span> Природні ресурси світу та їхнє використання</h3>
+        <i class="ph ph-caret-down accordion-icon"></i>
+      </div>
+      <div class="accordion-content">
+        <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-top: 0;">
+          <strong>Природні ресурси</strong> — це компоненти природи, які людина використовує для життя й господарства. Їх поділяють на мінеральні (паливні, рудні, нерудні), водні, земельні, лісові, біологічні, кліматичні та рекреаційні. Розподілені вони нерівномірно: нафта й газ зосереджені в Перській затоці, Росії, США й Венесуелі; вугілля — у Китаї, Індії та США; залізна руда — в Австралії та Бразилії; боксити — у Гвінеї та Австралії; мідь — у Чилі та Перу. Найбільші запаси прісної води містяться в льодовиках, а найвологіші тропічні ліси планети зростають в Амазонії.
+        </p>
+        <p style="color: #475569; font-size: 15px; line-height: 1.6;">
+          <strong>Україна</strong> багата на залізну руду (Кривий Ріг), марганець (Нікополь), кам'яне вугілля (Донбас, Львівсько-Волинський басейн), каолін, титан, уран і графіт. Її головне землеробське багатство — <strong>чорноземи</strong>, а також ліси Карпат і води Дніпра.
+        </p>
+        <p style="color: #475569; font-size: 15px; line-height: 1.6;">
+          Надмірне видобування виснажує родовища, забруднює воду й ґрунти та зменшує площі лісів. <strong>Сталий розвиток</strong> передбачає ощадливе використання ресурсів, переробку відходів (рециклінг), відновлювану енергетику й охорону природи.
+        </p>
+        <div class="quiz-container" data-theme-id="geo_theme_21"></div>
       </div>
     </div>
 
@@ -747,7 +775,7 @@
       card.classList.toggle('active');
     }
 
-    // Банк запитань з географії (20 тем по 12 запитань)
+    // Банк запитань з географії (21 тема по 12 запитань)
     const geographyQuestionBank = {
       "geo_theme_1": [
         { q: "Що таке географічна карта?", a: ["Математично узагальнеге зменшене зображення земної поверхні на площині", "Зображення тільки рельєфу", "Фотографія з космосу", "Глобус у розгорнутому вигляді"], c: 0 },
@@ -1028,6 +1056,20 @@
         { q: "Які системи глобального позиціювання (GNSS) існують?", a: ["GPS (США), Galileo (ЄС), ГЛОНАСС (рф), BeiDou (Китай)", "Тільки компас", "Аналоговий годинник", "Паперовий орієнтир"], c: 0 },
         { q: "Чому ДЗЗ незамінне для моніторингу змін клімату та екології?", a: ["Дозволяє бачити масштаби вирубки лісів, танення льодовиків та розливи нафти з космосу", "Вимірює температуру в кімнаті", "Вирощує нові дерева автоматично", "Знищує сміття лазером"], c: 0 },
         { q: "Що таке концепція «Smart City» (розумне місто) з використанням ГІС?", a: ["Оптимізація транспорту, комунікацій та енергомереж за допомогою просторового аналізу", "Місто без мешканців", "Будівництво лише дерев'яних будинків", "Заборона інтернету в місті"], c: 0 }
+      ],
+      "geo_theme_21": [
+        { q: "Що таке природні ресурси?", a: ["Компоненти природи, які людина використовує для життя й господарства", "Лише корисні копалини", "Штучно створені матеріали", "Виключно енергія Сонця"], c: 0 },
+        { q: "До якої групи належить нафта?", a: ["Паливні мінеральні ресурси", "Водні ресурси", "Лісові ресурси", "Рекреаційні ресурси"], c: 0 },
+        { q: "Яке головне землеробське багатство України?", a: ["Чорноземи", "Вулканічні ґрунти", "Піщані ґрунти", "Кам'янисті ґрунти"], c: 0 },
+        { q: "Де в Україні видобувають залізну руду?", a: ["У Кривому Розі", "У Нікополі", "У Львові", "У Чернівцях"], c: 0 },
+        { q: "Який ресурс видобувають у Нікополі?", a: ["Марганець", "Нафту", "Кам'яне вугілля", "Золото"], c: 0 },
+        { q: "Яке паливо історично видобували в Донбасі?", a: ["Кам'яне вугілля", "Природний газ", "Торф", "Уран"], c: 0 },
+        { q: "Який ресурс є відновлюваним?", a: ["Сонячна енергія", "Нафта", "Вугілля", "Природний газ"], c: 0 },
+        { q: "Що таке рециклінг?", a: ["Повторна переробка відходів у нові матеріали", "Спалювання сміття без переробки", "Збільшення видобутку корисних копалин", "Заморожування відходів"], c: 0 },
+        { q: "Де зосереджена більшість прісної води Землі?", a: ["У льодовиках і полярних шапках", "У річках", "В озерах", "В атмосфері"], c: 0 },
+        { q: "У якому регіоні розташовані найбільші тропічні ліси?", a: ["Амазонія в Південній Америці", "Сахара в Африці", "Тундра в Азії", "Антарктида"], c: 0 },
+        { q: "До чого призводить надмірне використання природних ресурсів?", a: ["До виснаження родовищ і забруднення довкілля", "До збільшення всіх ресурсів", "До автоматичного зменшення населення", "Ні до чого не призводить"], c: 0 },
+        { q: "Що означає сталий розвиток?", a: ["Задовольняти потреби, не шкодячи можливостям майбутніх поколінь", "Видобувати все якнайшвидше", "Відмовитися від промисловості", "Розвивати лише міста"], c: 0 }
       ]
     };
 
@@ -1074,10 +1116,10 @@
       if (state.completed) {
         container.innerHTML = `
           <div class="quiz-result-box">
-            <div class="quiz-title">🏁 Тест завершено!</div>
+            <div class="quiz-title"><i class="ph ph-flag-checkered" aria-hidden="true"></i> Тест завершено!</div>
             <div class="quiz-result-score">${state.score} / 12 балів</div>
             <p style="font-size: 14px; color: #64748b; margin-bottom: 15px;">Ваш результат збережено та додано до загальної кількості балів навчальної активності з географії.</p>
-            <button class="quiz-restart-btn" onclick="restartQuiz('${themeId}')">🔄 Пройти ще раз</button>
+            <button class="quiz-restart-btn" onclick="restartQuiz('${themeId}')"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i> Пройти ще раз</button>
           </div>
         `;
         return;
@@ -1086,7 +1128,7 @@
       const q = state.questions[state.currentIndex];
 
       container.innerHTML = `
-        <div class="quiz-title">📝 Інтерактивний перевірочний тест</div>
+        <div class="quiz-title"><i class="ph ph-exam" aria-hidden="true"></i> Інтерактивний перевірочний тест</div>
         <div class="quiz-progress">Запитання ${state.currentIndex + 1} з 12</div>
         <div class="quiz-question-text">${q.question}</div>
         <div class="quiz-options">
@@ -1097,7 +1139,7 @@
           `).join('')}
         </div>
         <button class="quiz-next-btn" ${state.selectedOption === null ? 'disabled' : ''} onclick="nextQuizQuestion('${themeId}')">
-          ${state.currentIndex === 11 ? 'Завершити тест' : 'Наступне запитання ➔'}
+          ${state.currentIndex === 11 ? 'Завершити тест' : 'Наступне запитання <i class="ph ph-arrow-right" aria-hidden="true"></i>'}
         </button>
       `;
     }
@@ -1145,7 +1187,7 @@
 
     // Автоматична ініціалізація всіх тестів під час завантаження сторінки
     document.addEventListener("DOMContentLoaded", () => {
-      for (let i = 1; i <= 20; i++) {
+      for (let i = 1; i <= 21; i++) {
         const themeId = `geo_theme_${i}`;
         initQuiz(themeId);
         renderQuiz(themeId);
@@ -1157,10 +1199,12 @@
   <!-- Firebase: синхронізація балів географії -->
   
 
-<button id="backToTop" type="button" aria-label="Повернутися вгору" title="Вгору">↑</button>
+<button id="backToTop" type="button" aria-label="Повернутися вгору" title="Вгору"><i class="ph ph-arrow-up" aria-hidden="true"></i></button>
 <script>
 (() => { const b=document.getElementById("backToTop"); if(!b)return; const toggle=()=>b.classList.toggle("visible",window.scrollY>500); window.addEventListener("scroll",toggle,{passive:true}); b.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"})); toggle(); })();
 </script>
 <script type="module" src="duel-global.js?v=1"></script>
+  <script src="media-lazy.js?v=1"></script>
+  <script src="portal.js?v=1"></script>
 </body>
 </html>

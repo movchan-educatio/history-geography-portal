@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/webp" href="logo-192.webp">
+  <meta name="theme-color" content="#071e30">
+  <title>Тести НМТ: офіційні та авторські — Історія і географія БЕЗ МЕЖ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="style.css?v=27">
+  <style>
+    .quiz-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+    .quiz-question { font-weight: 600; font-size: 15px; color: #1e293b; margin-bottom: 12px; }
+    .quiz-options label { display: block; background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 14px; border-radius: 6px; margin-bottom: 8px; cursor: pointer; font-size: 13px; transition: all 0.2s; }
+    .quiz-options label:hover { background: #f1f5f9; border-color: #94a3b8; }
+    .quiz-options input { margin-right: 10px; }
+    .btn-check { background: #2563eb; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 700; font-size: 15px; cursor: pointer; transition: background 0.2s; }
+    .btn-check:hover { background: #1d4ed8; }
+    .global-test-container { background: #f8fafc; border: 2px solid #2563eb; border-radius: 12px; padding: 25px; margin-top: 40px; margin-bottom: 40px; }
+    .export-container { text-align: center; background: #eff6ff; border: 2px dashed #2563eb; padding: 20px; border-radius: 12px; margin: 30px 0; }
+    .btn-export { background: #059669; color: white; border: none; padding: 14px 28px; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: background 0.2s; }
+    .btn-export:hover { background: #047857; }
+  
+    .nmt-library { margin: 35px 0; padding: 24px; background: linear-gradient(180deg,#ffffff,#f8fbff); border: 2px solid #dbeafe; border-radius: 18px; box-shadow: 0 8px 24px rgba(15,23,42,.06); }
+    .nmt-library h2 { margin: 0 0 8px; color:#1d4ed8; text-align:center; }
+    .nmt-library-sub { text-align:center; color:#64748b; margin-bottom:20px; }
+    .nmt-tools { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; }
+    .nmt-search { flex:1 1 240px; padding:13px 15px; border:1px solid #cbd5e1; border-radius:12px; font-size:15px; }
+    .nmt-filter { padding:12px 14px; border:1px solid #cbd5e1; border-radius:12px; background:#fff; font-weight:700; }
+    .nmt-count { color:#64748b; font-size:14px; margin:8px 0 14px; }
+    .nmt-library-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; }
+    .nmt-card { background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:15px; box-shadow:0 3px 10px rgba(15,23,42,.04); }
+    .nmt-card strong { color:#0f172a; }
+    .nmt-card small { color:#64748b; display:block; margin-top:6px; line-height:1.45; }
+    .nmt-person { overflow:hidden; padding:0; }
+    .nmt-person img { width:100%; height:180px; object-fit:cover; display:block; background:#e2e8f0; }
+    .nmt-person-body { padding:14px; }
+    .nmt-monument img { width:100%; height:170px; object-fit:cover; border-radius:10px; margin-bottom:10px; background:#e2e8f0; }
+    .nmt-section-label { font-size:20px; font-weight:800; color:#0f172a; margin:24px 0 12px; }
+    @media (max-width:600px){ .nmt-library{padding:16px;} .nmt-person img,.nmt-monument img{height:150px;} }
+
+  
+    /* ================= КНОПКИ ТЕСТІВ НА БАНЕРІ НМТ ================= */
+    .nmt-hero-test-buttons { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:18px; }
+    .nmt-hero-test-button { display:inline-flex; align-items:center; gap:9px; padding:12px 18px; border-radius:12px; color:#fff; text-decoration:none; font-weight:800; font-size:14px; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.14); box-shadow:0 6px 18px rgba(0,0,0,.18); backdrop-filter:blur(5px); transition:transform .2s ease,background .2s ease,box-shadow .2s ease; }
+    .nmt-hero-test-button:hover { transform:translateY(-2px); background:rgba(255,255,255,.24); box-shadow:0 9px 22px rgba(0,0,0,.24); }
+    .nmt-hero-test-button.history { border-color:rgba(147,197,253,.7); }
+    .nmt-hero-test-button.geography { border-color:rgba(110,231,183,.7); }
+    .nmt-hero-test-button .icon { font-size:21px; line-height:1; }
+    @media (max-width:600px) { .nmt-hero-test-buttons { flex-direction:column; align-items:stretch; } .nmt-hero-test-button { justify-content:center; } }
+
+  </style>
+  <link rel="stylesheet" href="modern-theme.css?v=300">
+<link rel="stylesheet" href="site-modern.css?v=1">
+<link rel="stylesheet" href="redesign.css?v=5">
+  <link rel="stylesheet" href="premium-design.css?v=8">
+  <link rel="stylesheet" href="v27-theme.css?v=28">
+<script type="module" src="portal-score-v23-6.js"></script>
+  <link rel="stylesheet" href="v30-stability.css?v=30">
+  <link rel="stylesheet" href="unified-header.css?v=2">
+<link rel="stylesheet" href="final-theme.css?v=1">
+  <link rel="stylesheet" href="assets/phosphor/style.css">
+</head>
+<body class="nmt-page">
+
+  <!-- Навігаційна шапка -->
+  <header class="portal-shared-header">
+    <a href="index.html" class="logo-group">
+      <img src="logo-192.webp" width="44" height="44" decoding="async" fetchpriority="high" alt="Логотип Освітній Портал" class="logo-img">
+      <div class="logo-text">Історія і географія<span>БЕЗ МЕЖ</span></div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="history.html">Історія</a></li>
+        <li><a href="geography.html">Географія</a></li>
+        <li><a href="nmt.html">НМТ довідник</a></li>
+        <li><a href="tests.html" class="active">Тести</a></li>
+        <li><a href="historical-duel.html">Історична дуель</a></li>
+        <li><a href="methodology.html">Методична скарбничка</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Банер НМТ -->
+  <section class="hero-banner" style="background: linear-gradient(180deg, #d97706 0%, #b45309 60%, #1e293b 100%);">
+    <div class="hero-text">
+      <span class="page-kicker"><i class="ph ph-graduation-cap" aria-hidden="true"></i> Підготовка до НМТ</span>
+      <h1>ТЕСТИ <span>НМТ</span></h1>
+      <p class="subtitle">241 ключова стаття в довіднику + великі інтерактивні тести з історії та географії (1 питання = 1 бал)</p>
+      <p class="quote">“Системність і практика — твій шлях до 200 балів!”</p>
+      <div class="nmt-hero-test-buttons">
+        <a href="#history-nmt-test" class="nmt-hero-test-button history"><span class="icon"><i class="ph ph-scroll"></i></span><span>Пройти тест з історії</span></a>
+        <a href="#geography-nmt-test" class="nmt-hero-test-button geography"><span class="icon"><i class="ph ph-globe-hemisphere-west"></i></span><span>Пройти тест з географії</span></a>
+      </div>
+    </div>
+
+    <aside class="nmt-score-card" aria-label="Цільовий результат НМТ">
+      <div class="nmt-score-top">
+        <span>Ціль на НМТ</span>
+        <b>2026</b>
+      </div>
+      <div class="nmt-score-ring">
+        <div>
+          <span>200</span>
+          <small>з 200 балів</small>
+        </div>
+      </div>
+      <div class="nmt-score-rows">
+        <div>
+          <div><span>Історія України</span><b>100%</b></div>
+          <div class="bar"><i style="width:100%"></i></div>
+        </div>
+        <div>
+          <div><span>Географія</span><b>100%</b></div>
+          <div class="bar"><i style="width:100%"></i></div>
+        </div>
+      </div>
+      <p class="nmt-score-note">241 картка довідника, 15+15 дат, понять і постатей — усе для впевненого результату.</p>
+    </aside>
+  </section>
+
+  <!-- Основний контент -->
+  <main class="main-container">
+
+    <!-- ОФІЦІЙНІ ТЕСТИ НМТ -->
+    <section class="official-nmt-section" aria-labelledby="officialNmtTitle">
+      <div class="official-nmt-head">
+        <h3 id="officialNmtTitle"><i class="ph ph-seal-check" aria-hidden="true"></i> Офіційні тести НМТ</h3>
+        <p>Справжні тести минулих років і демонстраційні варіанти від Українського центру оцінювання якості освіти.</p>
+      </div>
+      <div class="official-nmt-grid">
+        <a class="official-nmt-card" href="https://testportal.gov.ua/testy-mynulyh-rokiv/" target="_blank" rel="noopener noreferrer">
+          <i class="ph ph-archive" aria-hidden="true"></i>
+          <span><strong>Тести минулих років</strong><small>Офіційний архів УЦОЯО · історія та географія</small></span>
+          <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+        </a>
+        <a class="official-nmt-card" href="https://testportal.gov.ua/demonstratsijni-varianty-nmt/" target="_blank" rel="noopener noreferrer">
+          <i class="ph ph-exam" aria-hidden="true"></i>
+          <span><strong>Демонстраційні варіанти НМТ</strong><small>Офіційні демоверсії поточного формату</small></span>
+          <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+        </a>
+        <a class="official-nmt-card" href="https://zno.osvita.ua/ukraine-history/" target="_blank" rel="noopener noreferrer">
+          <i class="ph ph-scroll" aria-hidden="true"></i>
+          <span><strong>Історія України онлайн</strong><small>Усі тести 2007–2026 · ЗНО та НМТ</small></span>
+          <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+        </a>
+        <a class="official-nmt-card" href="https://zno.osvita.ua/geography/" target="_blank" rel="noopener noreferrer">
+          <i class="ph ph-globe-hemisphere-west" aria-hidden="true"></i>
+          <span><strong>Географія онлайн</strong><small>Усі тести минулих років · ЗНО та НМТ</small></span>
+          <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+        </a>
+      </div>
+      <div class="official-nmt-years">
+        <div class="official-nmt-year-row">
+          <span class="official-nmt-year-label"><i class="ph ph-scroll" aria-hidden="true"></i> Історія України</span>
+          <a href="https://testportal.gov.ua/istoriya-ukrayiny-2016" target="_blank" rel="noopener noreferrer">2016</a>
+          <a href="https://testportal.gov.ua/istoriya-ukrayiny-2017" target="_blank" rel="noopener noreferrer">2017</a>
+          <a href="https://testportal.gov.ua/istoriya-ukrayiny-2018" target="_blank" rel="noopener noreferrer">2018</a>
+          <a href="https://testportal.gov.ua/istoriya-ukrayiny-2019" target="_blank" rel="noopener noreferrer">2019</a>
+          <a href="https://testportal.gov.ua/istoriya-ukrayiny-2020" target="_blank" rel="noopener noreferrer">2020</a>
+          <a href="https://testportal.gov.ua/istoriya-ukrayiny-2021-2" target="_blank" rel="noopener noreferrer">2021</a>
+        </div>
+        <div class="official-nmt-year-row">
+          <span class="official-nmt-year-label"><i class="ph ph-globe-hemisphere-west" aria-hidden="true"></i> Географія</span>
+          <a href="https://testportal.gov.ua/geografiya-2016" target="_blank" rel="noopener noreferrer">2016</a>
+          <a href="https://testportal.gov.ua/geografiya-2017" target="_blank" rel="noopener noreferrer">2017</a>
+          <a href="https://testportal.gov.ua/geografiya-2018" target="_blank" rel="noopener noreferrer">2018</a>
+          <a href="https://testportal.gov.ua/geografiya-2019" target="_blank" rel="noopener noreferrer">2019</a>
+          <a href="https://testportal.gov.ua/geografiya-2020" target="_blank" rel="noopener noreferrer">2020</a>
+          <a href="https://testportal.gov.ua/geografiya-2021-2" target="_blank" rel="noopener noreferrer">2021</a>
+        </div>
+      </div>
+      <p class="official-nmt-note">Завдання належать УЦОЯО і відкриваються на офіційних сайтах. Використання матеріалів УЦОЯО передбачає посилання на УЦОЯО.</p>
+    </section>
+
+    <!-- ОФІЦІЙНИЙ ТЕСТ-ПЛЕЄР -->
+    <section class="official-player" id="officialTestApp" aria-labelledby="officialPlayerTitle">
+      <div class="official-player-head">
+        <h3 id="officialPlayerTitle"><i class="ph ph-pencil-simple" aria-hidden="true"></i> Пройти офіційний тест онлайн</h3>
+        <p>Оберіть предмет і рік. Завдання взяті з офіційних тестів УЦОЯО, відповіді звірені з офіційними ключами.</p>
+      </div>
+      <div class="official-player-pick" id="officialTestPick"></div>
+      <div class="official-player-body" id="officialTestBody"><p class="official-player-empty">Завантаження…</p></div>
+    </section>
+    <script src="official-tests.js?v=1"></script>
+
+    <!-- ================= БЛОК 3: ІНТЕРАКТИВНИЙ ТЕСТ З ІСТОРІЇ (30 ЗАПИТАНЬ) ================= -->
+
+    <div id="history-nmt-test" class="global-test-container" style="border-color: #2563eb;">
+      <h2 style="color: #2563eb; text-align: center; margin-bottom: 10px;"><i class="ph ph-scroll" aria-hidden="true"></i> ІНТЕРАКТИВНИЙ ТЕСТ З ІСТОРІЇ (30 ЗАПИТАНЬ)</h2>
+      <p style="text-align: center; font-size: 14px; color: #475569; margin-bottom: 25px;">Питання з'являються одне за одним. Оберіть відповідь, щоб перейти до наступного! (Максимум: 30 балів)</p>
+
+      <div id="history-questions-container"></div>
+
+      <div style="text-align: center; margin-top: 25px;">
+        <div id="history-result" style="margin-top: 15px; font-size: 18px; font-weight: 700;"></div>
+      </div>
+    </div>
+
+
+    <!-- ================= БЛОК 4: ІНТЕРАКТИВНИЙ ТЕСТ З ГЕОГРАФІЇ (30 ЗАПИТАНЬ) ================= -->
+    <div id="geography-nmt-test" class="global-test-container" style="border-color: #059669;">
+      <h2 style="color: #059669; text-align: center; margin-bottom: 10px;"><i class="ph ph-globe-hemisphere-east" aria-hidden="true"></i> ІНТЕРАКТИВНИЙ ТЕСТ З ГЕОГРАФІЇ (30 ЗАПИТАНЬ)</h2>
+      <p style="text-align: center; font-size: 14px; color: #475569; margin-bottom: 25px;">Питання з'являються одне за одним. Оберіть відповідь, щоб перейти до наступного! (Максимум: 30 балів)</p>
+
+      <div id="geography-questions-container"></div>
+
+      <div style="text-align: center; margin-top: 25px;">
+        <div id="geography-result" style="margin-top: 15px; font-size: 18px; font-weight: 700;"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Розширений довідник НМТ: 200 елементів (50 дат + 50 термінів + 50 постатей + 50 пам’яток) -->
+
+
+  <!-- Скрипти для генерації, перемішування, покрокового відображення тестів та експорту -->
+  <script src="nmt-tests.js?v=1"></script>
+
+
+  
+
+<footer><p>© Сергій Мовчан • Освітній Портал «Історія і географія БЕЗ МЕЖ»</p><p class="footer-teacher-line">Вчитель Дмитрушківського ліцею</p></footer>
+<button id="backToTop" type="button" aria-label="Повернутися вгору" title="Вгору"><i class="ph ph-arrow-up" aria-hidden="true"></i></button>
+<script>
+(() => { const b=document.getElementById("backToTop"); if(!b)return; const toggle=()=>b.classList.toggle("visible",window.scrollY>500); window.addEventListener("scroll",toggle,{passive:true}); b.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"})); toggle(); })();
+</script>
+<script type="module" src="duel-global.js?v=1"></script>
+  <script src="media-lazy.js?v=1"></script>
+  <script src="portal.js?v=1"></script>
+</body>
+</html>

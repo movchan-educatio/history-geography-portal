@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/webp" href="logo-192.webp">
   <title id="page-title">Історична подія — Освітній портал Сергія Мовчана</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,6 +43,8 @@
   <link rel="stylesheet" href="v27-theme.css?v=28">
   <link rel="stylesheet" href="v30-stability.css?v=30">
   <link rel="stylesheet" href="unified-header.css?v=2">
+<link rel="stylesheet" href="final-theme.css?v=1">
+  <link rel="stylesheet" href="assets/phosphor/style.css">
 </head>
 <body>
 
@@ -52,13 +55,14 @@
     </a>
     <nav><ul>
       <li><a href="history.html">Історія</a></li><li><a href="geography.html">Географія</a></li>
-      <li><a href="nmt.html">НМТ</a></li><li><a href="historical-duel.html">Дуель</a></li>
-      <li><a href="methodology.html">Методична</a></li>
+      <li><a href="nmt.html">НМТ довідник</a></li>
+        <li><a href="tests.html">Тести</a></li><li><a href="historical-duel.html">Історична дуель</a></li>
+      <li><a href="methodology.html">Методична скарбничка</a></li>
     </ul></nav>
   </header>
 
   <main class="container">
-    <a href="index.html" class="back-link">← Повернутися на головну</a>
+    <a href="index.html" class="back-link"><i class="ph ph-arrow-left" aria-hidden="true"></i> Повернутися на головну</a>
 
     <article class="event-card-full">
       <span class="event-badge" id="event-date">...</span>
@@ -67,7 +71,7 @@
         Будь ласка, зачекайте, триває завантаження інформації...
       </div>
       <div class="notes-box">
-        💡 <strong>Методична примітка:</strong> Ця подія включена до шкільної програми з історії та питань НМТ.
+        <i class="ph ph-lightbulb" aria-hidden="true"></i> <strong>Методична примітка:</strong> Ця подія включена до шкільної програми з історії та питань НМТ.
       </div>
     </article>
   </main>
@@ -188,10 +192,12 @@
     document.addEventListener("DOMContentLoaded", loadEventData);
   </script>
 <footer><p>© Сергій Мовчан • Освітній Портал «Історія і географія БЕЗ МЕЖ»</p><p class="footer-teacher-line">Вчитель Дмитрушківського ліцею</p></footer>
-<button id="backToTop" type="button" aria-label="Повернутися вгору" title="Вгору">↑</button>
+<button id="backToTop" type="button" aria-label="Повернутися вгору" title="Вгору"><i class="ph ph-arrow-up" aria-hidden="true"></i></button>
 <script>
 (() => { const b=document.getElementById("backToTop"); if(!b)return; const toggle=()=>b.classList.toggle("visible",window.scrollY>500); window.addEventListener("scroll",toggle,{passive:true}); b.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"})); toggle(); })();
 </script>
 <script type="module" src="duel-global.js?v=1"></script>
+  <script src="media-lazy.js?v=1"></script>
+  <script src="portal.js?v=1"></script>
 </body>
 </html>

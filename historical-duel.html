@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <link rel="icon" type="image/webp" href="logo-192.webp">
   <meta name="theme-color" content="#071e30">
   <title>Історична дуель — Історія і географія БЕЗ МЕЖ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +13,8 @@
   <link rel="stylesheet" href="style.css?v=27">
   <link rel="stylesheet" href="historical-duel.css?v=4">
   <link rel="stylesheet" href="unified-header.css?v=2">
+<link rel="stylesheet" href="final-theme.css?v=1">
+  <link rel="stylesheet" href="assets/phosphor/style.css">
 </head>
 <body>
 <header class="portal-shared-header">
@@ -21,16 +24,17 @@
   </a>
   <nav aria-label="Основна навігація"><ul>
     <li><a href="history.html">Історія</a></li>
-    <li><a href="geography.html">Географія</a></li><li><a href="nmt.html">НМТ</a></li>
-    <li><a href="historical-duel.html" class="active">Дуель</a></li>
-    <li><a href="methodology.html">Методична</a></li>
+    <li><a href="geography.html">Географія</a></li><li><a href="nmt.html">НМТ довідник</a></li>
+        <li><a href="tests.html">Тести</a></li>
+    <li><a href="historical-duel.html" class="active">Історична дуель</a></li>
+    <li><a href="methodology.html">Методична скарбничка</a></li>
   </ul></nav>
 </header>
 
 <main class="duel-page">
   <section class="duel-hero">
     <div class="hero-copy">
-      <span class="eyebrow">⚔️ НОВА ГРА</span>
+      <span class="eyebrow"><i class="fa-solid fa-khanda" aria-hidden="true"></i> НОВА ГРА</span>
       <h1>Історична дуель</h1>
       <p>Викликай учня, який зараз на сайті. 10 однакових запитань — перемогу визначають знання та швидкість. Якщо суперників немає, бийся з ботом.</p>
     </div>
@@ -46,7 +50,7 @@
       <strong id="authTitle">Перевіряємо вхід…</strong>
       <span id="authText">Для дуелі потрібен профіль порталу.</span>
     </div>
-    <button id="loginBtn" class="primary-btn" type="button" hidden><i class="fa-brands fa-google"></i> Увійти через Google</button>
+    <button id="loginBtn" class="primary-btn" type="button" hidden><i class="ph ph-google-logo"></i> Увійти через Google</button>
   </section>
 
   <section id="lobbyView" class="view">
@@ -65,12 +69,12 @@
       </div>
 
       <aside class="panel bot-panel">
-        <div class="bot-orb" aria-hidden="true">🏛️</div>
+        <div class="bot-orb" aria-hidden="true"><i class="ph ph-bank" aria-hidden="true"></i></div>
         <span class="section-kicker">ЗАВЖДИ ГОТОВИЙ</span>
         <h2>Архіваріус</h2>
         <p>Бот-суперник середньої складності. Підійде, коли на сайті немає інших учнів.</p>
         <div class="bot-tags"><span>10 питань</span><span>15 с</span><span>анімований бій</span></div>
-        <button id="botDuelBtn" class="battle-btn" type="button" disabled>⚔️ Дуель з ботом</button>
+        <button id="botDuelBtn" class="battle-btn" type="button" disabled><i class="ph ph-sword" aria-hidden="true"></i> Дуель з ботом</button>
       </aside>
     </div>
 
@@ -138,18 +142,18 @@
 
   <section id="resultView" class="view" hidden>
     <div class="panel result-card">
-      <div id="resultIcon" class="result-icon">🏆</div>
+      <div id="resultIcon" class="result-icon"><i class="ph ph-trophy" aria-hidden="true"></i></div>
       <span class="section-kicker">ДУЕЛЬ ЗАВЕРШЕНО</span>
       <h2 id="resultTitle">Перемога!</h2>
       <p id="resultText"></p>
       <div class="result-stats">
         <div><strong id="resultCorrect">0/10</strong><span>правильних</span></div>
         <div><strong id="resultSpeed">—</strong><span>середня відповідь</span></div>
-        <div><strong id="resultReward">+0 🪙 • +0 XP</strong><span>нагорода</span></div>
+        <div><strong id="resultReward">+0 <i class="ph ph-coins" aria-hidden="true"></i> • +0 XP</strong><span>нагорода</span></div>
         <div><strong id="resultRating">+0</strong><span>рейтинг</span></div>
       </div>
       <div class="result-actions">
-        <button id="rematchBtn" class="battle-btn" type="button">⚔️ Ще одна дуель</button>
+        <button id="rematchBtn" class="battle-btn" type="button"><i class="ph ph-sword" aria-hidden="true"></i> Ще одна дуель</button>
         <button id="backLobbyBtn" class="secondary-btn" type="button">До вибору суперника</button>
       </div>
     </div>
@@ -158,7 +162,7 @@
 
 <div id="challengeModal" class="modal-backdrop" hidden>
   <div class="challenge-card">
-    <div class="challenge-swords">⚔️</div>
+    <div class="challenge-swords"><i class="ph ph-sword" aria-hidden="true"></i></div>
     <span class="section-kicker">ВАС ВИКЛИКАЮТЬ</span>
     <h2 id="challengeTitle">Учень викликає вас на дуель</h2>
     <p>10 однакових історичних запитань. Готові?</p>
@@ -184,6 +188,13 @@
 
 <div id="toast" class="toast" hidden></div>
 
+<button id="backToTop" type="button" aria-label="Повернутися вгору" title="Вгору"><i class="ph ph-arrow-up" aria-hidden="true"></i></button>
+<script>
+(() => { const b=document.getElementById("backToTop"); if(!b)return; const toggle=()=>b.classList.toggle("visible",window.scrollY>500); window.addEventListener("scroll",toggle,{passive:true}); b.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"})); toggle(); })();
+</script>
+
 <script type="module" src="historical-duel.js?v=4"></script>
+  <script src="media-lazy.js?v=1"></script>
+  <script src="portal.js?v=1"></script>
 </body>
 </html>

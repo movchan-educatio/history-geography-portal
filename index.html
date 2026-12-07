@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/webp" href="logo-192.webp">
   <meta name="theme-color" content="#071e30">
   <title>Історія і географія БЕЗ МЕЖ — Освітній Портал Сергія Мовчана</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2361,6 +2362,12 @@ header .traveler-container{display:none!important}
   .kids-club-grid>.escape-catalog-wrap{grid-column:1 / -1!important;grid-row:4!important}
   .kids-club-grid>.escape-past-card{grid-column:1 / -1!important;grid-row:5!important}
 }
+/* Планшет: каталог «Втечі з минулого» на всю ширину, картки — горизонтальною стрічкою. */
+@media (min-width:701px) and (max-width:900px){
+  .kids-club-grid>.escape-catalog-wrap{grid-column:1 / span 2!important}
+  .escape-period-grid{display:flex!important;overflow-x:auto!important;scroll-snap-type:x proximity;padding:2px 1px 8px!important}
+  .escape-period-grid .escape-chapter{min-width:200px!important;max-width:200px!important;min-height:224px!important;scroll-snap-align:start}
+}
 
 /* Новий вигляд каталогу «Втеча з минулого». */
 .escape-catalog-wrap{padding:18px!important;border:1px solid #d7c2b5!important;border-radius:22px!important;background:linear-gradient(145deg,#fffdfa,#f6fbff 55%,#fff7ed)!important;box-shadow:0 14px 34px rgba(67,38,24,.09)!important}
@@ -2465,11 +2472,13 @@ header .traveler-container{display:none!important}
 
   <link rel="stylesheet" href="v30-stability.css?v=30">
   <link rel="stylesheet" href="unified-header.css?v=2">
+  <link rel="stylesheet" href="final-theme.css?v=1">
+  <link rel="stylesheet" href="assets/phosphor/style.css">
 </head>
 <body class="home-page">
 
   <div id="networkStatusBanner" class="network-status-banner" role="status" aria-live="assertive" hidden>
-    <span class="network-status-icon" id="networkStatusIcon">📡</span>
+    <span class="network-status-icon" id="networkStatusIcon"><i class="ph ph-broadcast" aria-hidden="true"></i></span>
     <span class="network-status-copy"><strong id="networkStatusTitle">Немає з’єднання з інтернетом</strong><small id="networkStatusText">Вхід, покупки та збереження результатів тимчасово недоступні. Перевірте з’єднання.</small></span>
   </div>
 
@@ -2484,9 +2493,10 @@ header .traveler-container{display:none!important}
       <ul>
         <li><a href="history.html">Історія</a></li>
         <li><a href="geography.html">Географія</a></li>
-        <li><a href="nmt.html">НМТ</a></li>
-        <li><a href="historical-duel.html">Дуель</a></li>
-        <li><a href="methodology.html">Методична</a></li>
+        <li><a href="nmt.html">НМТ довідник</a></li>
+        <li><a href="tests.html">Тести</a></li>
+        <li><a href="historical-duel.html">Історична дуель</a></li>
+        <li><a href="methodology.html">Методична скарбничка</a></li>
       </ul>
     </nav>
 
@@ -2515,22 +2525,164 @@ header .traveler-container{display:none!important}
 
   <!-- Головний банер -->
   <section class="mountain-banner">
-    <div class="hero-text-content" style="width: 100%; max-width: 800px;">
-      <h1>ІСТОРІЯ І ГЕОГРАФІЯ <span>БЕЗ МЕЖ</span></h1>
-      <p class="subtitle">Авторський освітній Портал Сергія Мовчана</p>
-      <p class="quote">“Пізнаємо минуле — будуємо майбутнє!”</p>
+    <div class="hero-text-content">
+      <span class="hero-eyebrow"><span class="dot"></span> Освітній портал Сергія Мовчана</span>
+      <h1>Історія і географія <span>без меж</span></h1>
+      <p class="subtitle">Живий путівник крізь епохи та континенти: уроки, тести НМТ, інтерактивні ігри й віртуальні подорожі в одному місці.</p>
+      <p class="quote">«Пізнаємо минуле — будуємо майбутнє!»</p>
+      <div class="hero-actions">
+        <a class="btn-gold" href="#kids-club"><i class="ph ph-compass"></i> Почати подорож</a>
+        <a class="btn-glass" href="nmt.html"><i class="ph ph-graduation-cap"></i> Готуватися до НМТ</a>
+      </div>
+      <div class="hero-tags">
+        <span>20 тем з історії</span>
+        <span>21 тема з географії</span>
+        <span>241 картка НМТ</span>
+        <span>Живий рейтинг</span>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-art-glow"></div>
+      <div class="hero-art-card">
+        <div class="hero-art-head">
+          <span class="hero-art-badge"><i class="ph ph-path"></i> Маршрут навчання</span>
+        </div>
+        <div class="hero-art-title">Від першої теми<br>до впевненого НМТ</div>
+        <div class="hero-route">
+          <div class="hero-route-item">
+            <span class="route-dot"></span>
+            <div><strong>Історія України</strong><small>20 тем · 6–11 клас</small></div>
+            <span class="route-status"><i class="ph ph-scroll" aria-hidden="true"></i></span>
+          </div>
+          <div class="hero-route-item">
+            <span class="route-dot"></span>
+            <div><strong>Географія</strong><small>21 тема · 6–10 клас</small></div>
+            <span class="route-status"><i class="ph ph-globe-hemisphere-west" aria-hidden="true"></i></span>
+          </div>
+          <div class="hero-route-item">
+            <span class="route-dot"></span>
+            <div><strong>НМТ-довідник</strong><small>241 картка з історії України</small></div>
+            <span class="route-status"><i class="ph ph-books" aria-hidden="true"></i></span>
+          </div>
+          <div class="hero-route-item">
+            <span class="route-dot"></span>
+            <div><strong>Тести</strong><small>Офіційні УЦОЯО та авторські</small></div>
+            <span class="route-status"><i class="ph ph-exam" aria-hidden="true"></i></span>
+          </div>
+          <div class="hero-route-item">
+            <span class="route-dot"></span>
+            <div><strong>Ігри та дуель</strong><small>7 інтерактивних активностей</small></div>
+            <span class="route-status"><i class="ph ph-game-controller" aria-hidden="true"></i></span>
+          </div>
+        </div>
+        <div class="hero-art-progress">
+          <div><span>Усі матеріали відкриті</span><b>41 тема</b></div>
+          <div class="bar"><i style="width:100%"></i></div>
+        </div>
+      </div>
+      <div class="hero-float hero-float-a">
+        <span class="float-ico"><i class="ph ph-medal"></i></span>
+        <div><strong>241</strong><small>картка довідника</small></div>
+      </div>
+      <div class="hero-float hero-float-b">
+        <span class="float-ico"><i class="ph ph-compass"></i></span>
+        <div><strong>4 простори</strong><small>історія · географія · НМТ · тести</small></div>
+      </div>
+      <span class="hero-seal"><i class="ph ph-certificate"></i> Авторський портал Сергія Мовчана</span>
     </div>
   </section>
 
   <!-- Основний контент -->
   <main class="main-container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
-    
+
+    <div class="hero-stats-strip">
+      <div class="hero-stat">
+        <i class="ph ph-scroll"></i>
+        <div><b>39</b><span>навчальних тем<br>з двох предметів</span></div>
+      </div>
+      <div class="hero-stat">
+        <i class="ph ph-graduation-cap"></i>
+        <div><b>241</b><span>картка-довідка<br>для НМТ</span></div>
+      </div>
+      <div class="hero-stat">
+        <i class="ph ph-game-controller"></i>
+        <div><b>7</b><span>інтерактивних<br>активностей</span></div>
+      </div>
+      <div class="hero-stat">
+        <i class="ph ph-users"></i>
+        <div><b>24/7</b><span>доступ до матеріалів<br>з будь-якого пристрою</span></div>
+      </div>
+    </div>
+
+    <!-- МАРШРУТИ -->
+    <section class="paths-section">
+      <div class="paths-head">
+        <div>
+          <span class="section-kicker"><i class="ph ph-map-trifold"></i> Напрями</span>
+          <h2>Обери свій маршрут у знаннях</h2>
+          <p>Два основні предмети, один спільний атлас. Переходь у потрібний розділ, відкривай теми й рухайся у власному темпі.</p>
+        </div>
+        <a class="mini-path" href="methodology.html">
+          <i class="ph ph-book-open"></i>
+          <div><strong>Методична скарбничка</strong><span>Матеріали для вчителя</span></div>
+        </a>
+      </div>
+
+      <div class="paths-grid">
+        <a class="path-card path-history" href="history.html" data-letter="І">
+          <span class="path-icon"><i class="ph ph-bank"></i></span>
+          <span class="path-arrow"><i class="ph ph-arrow-right"></i></span>
+          <div class="path-copy">
+            <span>Предметний атлас</span>
+            <h3>Історія України</h3>
+            <p>Від давніх культур і Київської Русі до незалежності — 20 тем із картами, відео та тестами.</p>
+          </div>
+          <div class="path-meta">
+            <span>20 тем</span><span>6–11 клас</span><span>Тести</span>
+          </div>
+        </a>
+
+        <a class="path-card path-geography" href="geography.html" data-letter="Г">
+          <span class="path-icon"><i class="ph ph-globe"></i></span>
+          <span class="path-arrow"><i class="ph ph-arrow-right"></i></span>
+          <div class="path-copy">
+            <span>Предметний атлас</span>
+            <h3>Географія світу</h3>
+            <p>Літосфера, атмосфера, гідросфера, материки й країни — 21 тема для дослідників планети.</p>
+          </div>
+          <div class="path-meta">
+            <span>21 тема</span><span>6–10 клас</span><span>Карти</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="paths-mini">
+        <a class="mini-path" href="nmt.html">
+          <i class="ph ph-graduation-cap"></i>
+          <div><strong>НМТ 2026</strong><span>Тести, довідник, експрес-повторення</span></div>
+        </a>
+        <a class="mini-path" href="historical-duel.html">
+          <i class="ph ph-shield"></i>
+          <div><strong>Історична дуель</strong><span>Онлайн-змагання з іншими учнями</span></div>
+        </a>
+        <a class="mini-path" href="event.html">
+          <i class="ph ph-calendar-dots"></i>
+          <div><strong>Подія</strong><span>Актуальні новини та анонси</span></div>
+        </a>
+      </div>
+    </section>
+
     <!-- БЛОК: КОМУ БУДЕ КОРИСНИЙ ПОРТАЛ? -->
     <section class="target-audience-section">
-      <h3>Кому буде корисний Портал?</h3>
+      <div class="section-heading">
+        <span class="section-kicker"><i class="ph ph-users"></i> Для кого</span>
+        <h2>Портал, який працює на тебе</h2>
+        <p>Матеріали зрозумілі учням, зручні вчителям і цікаві всім, хто любить подорожувати часом та простором.</p>
+      </div>
       <div class="target-audience-grid">
         <div class="audience-card">
-          <h4>🎓 Учням та випускникам</h4>
+          <h4><span class="audience-ico"><i class="ph ph-graduation-cap"></i></span> Учням та випускникам</h4>
           <ul>
             <li>Готуйтеся до НМТ з історії та географії за допомогою інтерактивних тестів.</li>
             <li>Закріплюйте знання у формі гри: відгадуйте факти, змагайтеся в рейтингу та розблоковуйте розваги.</li>
@@ -2538,14 +2690,14 @@ header .traveler-container{display:none!important}
           </ul>
         </div>
         <div class="audience-card">
-          <h4>👩‍🏫 Вчителям та педагогам</h4>
+          <h4><span class="audience-ico"><i class="ph ph-chalkboard"></i></span> Вчителям та педагогам</h4>
           <ul>
             <li>Знаходьте натхнення та готові матеріали у «Методичній скарбничці».</li>
             <li>Використовуйте інтерактивні елементи сайту для урізноманітнення уроків та підвищення мотивації учнів.</li>
           </ul>
         </div>
         <div class="audience-card">
-          <h4>🧭 Всім допитливим і любителям мандрів</h4>
+          <h4><span class="audience-ico"><i class="ph ph-compass"></i></span> Всім допитливим і любителям мандрів</h4>
           <ul>
             <li>Відкривайте для себе щодня цікаві історичні факти, інтерактивні вікторини та віртуальні екскурсії.</li>
           </ul>
@@ -2557,14 +2709,14 @@ header .traveler-container{display:none!important}
     <!-- ТАБЛИЦЯ АКТИВНОСТІ -->
     <div class="leaderboard-section">
       <div class="leaderboard-header">
-        <h3><i class="fas fa-medal" style="color: #2563eb;"></i> Рейтинг активності учнів</h3>
-        <span id="weekResetTimer" class="reset-timer-badge">🔄 Оновлення тижня...</span>
+        <h3><i class="ph ph-medal" style="color: #2563eb;"></i> Рейтинг активності учнів</h3>
+        <span id="weekResetTimer" class="reset-timer-badge"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i> Оновлення тижня...</span>
         <div class="user-login-bar" id="authBox">
           <div class="auth-checking" role="status">Перевіряємо вхід…</div>
         </div>
       </div>
       <div id="onlinePresencePanel" class="online-presence-panel" aria-live="polite">
-        <div id="onlinePresenceTitle" class="online-presence-title">🟢 Зараз на сайті</div>
+        <div id="onlinePresenceTitle" class="online-presence-title"><i class="ph ph-record" aria-hidden="true"></i> Зараз на сайті</div>
         <div id="onlinePresenceText" class="online-presence-text">Перевіряємо, хто зараз онлайн…</div>
         <div id="onlinePresenceNames" class="online-presence-names"></div>
       </div>
@@ -2572,7 +2724,7 @@ header .traveler-container{display:none!important}
 
       <div id="leaderboardList" class="leaderboard-list"><div class="leaderboard-item"><div class="student-info"><span>Завантажуємо таблицю активності…</span></div></div></div>
       <div id="weeklyWinnerPanel" style="display:none;margin-top:16px;padding:18px 20px;border:2px solid #e8d2c5;border-radius:16px;background:linear-gradient(135deg,#fffaf6,#f7eee8);text-align:center;box-shadow:0 6px 20px rgba(91,31,14,.08);">
-        <div style="font-size:13px;font-weight:800;color:#9a604a;text-transform:uppercase;letter-spacing:.04em;">🏆 Переможець минулого тижня</div>
+        <div style="font-size:13px;font-weight:800;color:#9a604a;text-transform:uppercase;letter-spacing:.04em;"><i class="ph ph-trophy" aria-hidden="true"></i> Переможець минулого тижня</div>
         <div id="weeklyWinnerName" style="font-size:24px;font-weight:900;color:#5b1f0e;margin-top:6px;"></div>
         <div id="weeklyWinnerPoints" style="font-size:15px;font-weight:700;color:#64748b;margin-top:4px;"></div>
         <div style="font-size:12px;color:#8b6b5d;margin-top:8px;">Відображається протягом усього поточного тижня</div>
@@ -2581,27 +2733,27 @@ header .traveler-container{display:none!important}
 
     <div class="section-title" style="margin-top: 30px;">Що цікавого сьогодні</div>
     <div class="grid-3">
-      <div class="info-card">
-        <h4>📜 Історичний факт</h4>
+      <div class="info-card fact-card fact-history">
+        <h4><span class="card-ico"><i class="ph ph-scroll"></i></span> Історичний факт</h4>
         <p id="event-content">Завантаження...</p>
-        <button onclick="openModal('event');" class="btn-link">Детальніше →</button>
+        <button onclick="openModal('event');" class="btn-link">Детальніше <i class="ph ph-arrow-right"></i></button>
       </div>
 
-      <div class="info-card">
-        <h4>🌍 Цікаво про географію</h4>
+      <div class="info-card fact-card fact-geo">
+        <h4><span class="card-ico"><i class="ph ph-globe-hemisphere-west"></i></span> Цікаво про географію</h4>
         <p id="geo-content">Завантаження...</p>
-        <button onclick="openModal('geo');" class="btn-link">Читати більше →</button>
+        <button onclick="openModal('geo');" class="btn-link">Читати більше <i class="ph ph-arrow-right"></i></button>
       </div>
 
-      <div class="info-card" id="truth-or-lie" style="display: flex; flex-direction: column; justify-content: space-between;">
+      <div class="info-card fact-card fact-game" id="truth-or-lie">
         <div>
-          <h4>🌍 Гра: Правда чи Брехня?</h4>
-          <p id="country-game-text" style="font-weight: 600; margin: 10px 0; font-size: 14px; color: #1e293b;">Завантаження гри...</p>
+          <h4><span class="card-ico"><i class="ph ph-dice-five"></i></span> Правда чи брехня?</h4>
+          <p id="country-game-text">Завантаження гри...</p>
         </div>
         <div>
           <div style="display: flex; gap: 8px; margin-bottom: 8px;">
-            <button data-country-game-answer onclick="checkCountryGame(true)" style="flex: 1; background: #16a34a; color: #fff; border: none; padding: 8px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 13px;">✅ Правда</button>
-            <button data-country-game-answer onclick="checkCountryGame(false)" style="flex: 1; background: #dc2626; color: #fff; border: none; padding: 8px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 13px;">❌ Брехня</button>
+            <button data-country-game-answer onclick="checkCountryGame(true)"><i class="ph ph-check-circle" aria-hidden="true"></i> Правда</button>
+            <button data-country-game-answer onclick="checkCountryGame(false)"><i class="ph ph-x-circle" aria-hidden="true"></i> Брехня</button>
           </div>
           <div id="country-game-result" style="font-size: 12px; padding: 6px; border-radius: 6px; display: none;"></div>
         </div>
@@ -2611,34 +2763,39 @@ header .traveler-container{display:none!important}
     <div class="section-title">Віртуальні екскурсії та медіа</div>
     <div class="grid-3-tours">
       <a href="https://izi.travel/uk" target="_blank" onclick="window.open(this.href, '_blank'); return false;" class="virtual-tour-card">
-        <div class="icon">🗺️</div>
-        <span>AUDIO & 3D Тури</span>
+        <div class="icon"><i class="ph ph-map-trifold" aria-hidden="true"></i></div>
+        <span class="tour-copy"><strong>AUDIO &amp; 3D тури</strong><small>Аудіогіди та панорами музеїв</small></span>
+        <span class="tour-arrow"><i class="ph ph-arrow-right"></i></span>
       </a>
       <a href="https://youtube.com/@realnaistoriia?si=BKC5gf1P0DXU0ChB" target="_blank" onclick="window.open(this.href, '_blank'); return false;" class="virtual-tour-card">
-        <div class="icon" style="color: #ff0000;"><i class="fa-brands fa-youtube"></i></div>
-        <span>Реальна історія</span>
+        <div class="icon" style="color: #ff0000;"><i class="ph ph-youtube-logo"></i></div>
+        <span class="tour-copy"><strong>Реальна історія</strong><small>Документальні відеорозповіді</small></span>
+        <span class="tour-arrow"><i class="ph ph-arrow-right"></i></span>
       </a>
       <a href="https://sketchfab.com/tags/history" target="_blank" onclick="window.open(this.href, '_blank'); return false;" class="virtual-tour-card">
-        <div class="icon">🏺</div>
-        <span>3D Артефакти</span>
+        <div class="icon"><i class="ph ph-jar" aria-hidden="true"></i></div>
+        <span class="tour-copy"><strong>3D артефакти</strong><small>Моделі, які можна покрутити</small></span>
+        <span class="tour-arrow"><i class="ph ph-arrow-right"></i></span>
       </a>
     </div>
 
-    <!-- 🧭 СЕКЦІЯ: КЛУБ ДОСЛІДНИКІВ -->
+    <!--  СЕКЦІЯ: КЛУБ ДОСЛІДНИКІВ -->
     <section class="kids-club-section" id="kids-club">
       <div class="kids-club-header">
-        <span style="font-size: 30px;">🧭</span>
+        <span><i class="ph ph-compass"></i></span>
         <div>
-          <h3>Клуб дослідників & Зона розваг</h3>
-          <p style="margin: 0; font-size: 13px; color: #0369a1;">Відпочивайте від уроків, грайте та спілкуйтеся з друзями!</p>
+          <span class="kids-kicker">Після уроків</span>
+          <h3>Клуб дослідників &amp; зона розваг</h3>
+          <p>Відпочивайте від уроків, грайте та спілкуйтеся з друзями!</p>
         </div>
+        <span class="kids-badge"><i class="ph ph-lightning"></i> Зона розваг</span>
       </div>
 
       <div class="kids-club-grid">
         <!-- Блок 1: Інтерактивний чат / Стіна коментарів -->
         <div class="chat-box">
           <div style="font-weight: 800; color: #0369a1; font-size: 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
-            <i class="fas fa-comments"></i> Стіна думок та вражень
+            <i class="ph ph-chats-circle"></i> Стіна думок та вражень
           </div>
           <div class="chat-messages" id="chatMessages"></div>
           <div class="chat-input-group">
@@ -2650,12 +2807,12 @@ header .traveler-container{display:none!important}
         <div class="jetpack-run-card" id="jetpackRunCard">
           <div class="jetpack-run-head">
             <div>
-              <div class="jetpack-run-title">🚀 Jetpack Run</div>
+              <div class="jetpack-run-title"><i class="ph ph-rocket"></i> Jetpack Run</div>
               <div class="jetpack-run-subtitle">Лети між перешкодами та встановлюй рекорди</div>
             </div>
             <div class="jetpack-run-stats">
-              <span>🏆 <b id="jetpackBestScore">0</b></span>
-              <span>🪙 <b id="jetpackCoinBalance">0</b></span>
+              <span><i class="ph ph-trophy" aria-hidden="true"></i> <b id="jetpackBestScore">0</b></span>
+              <span><i class="ph ph-coins" aria-hidden="true"></i> <b id="jetpackCoinBalance">0</b></span>
             </div>
           </div>
 
@@ -2669,24 +2826,24 @@ header .traveler-container{display:none!important}
             </div>
             <div class="jetpack-hud" id="jetpackHud" hidden>
               <span>Дистанція <b id="jetpackDistance">0</b> м</span>
-              <span>⭐ <b id="jetpackRunStars">0</b></span>
+              <span><i class="ph ph-star" aria-hidden="true"></i> <b id="jetpackRunStars">0</b></span>
             </div>
           </div>
 
           <div class="jetpack-action-bar" aria-label="Керування Jetpack Run">
-            <button type="button" class="jetpack-action-button jetpack-thrust-button" id="jetpackThrustButton"><span class="jetpack-action-icon">🚀</span><span class="jetpack-action-copy"><strong>ЛЕТІТИ</strong><small>Затисни кнопку, екран або пробіл</small></span></button>
-            <button type="button" class="jetpack-action-button jetpack-shop-button" id="jetpackShopButton"><span class="jetpack-action-icon">🎨</span><span class="jetpack-action-copy"><strong>МАГАЗИН</strong><small>8 джетпаків і преміум-скіни</small></span></button>
+            <button type="button" class="jetpack-action-button jetpack-thrust-button" id="jetpackThrustButton"><span class="jetpack-action-icon"><i class="ph ph-rocket-launch" aria-hidden="true"></i></span><span class="jetpack-action-copy"><strong>ЛЕТІТИ</strong><small>Затисни кнопку, екран або пробіл</small></span></button>
+            <button type="button" class="jetpack-action-button jetpack-shop-button" id="jetpackShopButton"><span class="jetpack-action-icon"><i class="ph ph-palette" aria-hidden="true"></i></span><span class="jetpack-action-copy"><strong>МАГАЗИН</strong><small>8 джетпаків і преміум-скіни</small></span></button>
           </div>
 
           <details class="jetpack-garage" id="jetpackGarage">
-            <summary><span>🎨 Гараж джетпаків</span><small>Купуй скіни за коіни</small></summary>
+            <summary><span><i class="ph ph-palette" aria-hidden="true"></i> Гараж джетпаків</span><small>Купуй скіни за коіни</small></summary>
             <div class="jetpack-skin-grid" id="jetpackSkinGrid"></div>
             <div class="jetpack-garage-notice" id="jetpackGarageNotice">Базовий джетпак доступний безкоштовно.</div>
           </details>
 
           <div class="jetpack-leaderboard" id="jetpackLeaderboard">
             <div class="jetpack-leaderboard-head">
-              <span>🏆 Таблиця рекордів Jetpack Run</span>
+              <span><i class="ph ph-trophy" aria-hidden="true"></i> Таблиця рекордів Jetpack Run</span>
               <small>Найкраща дистанція</small>
             </div>
             <div class="jetpack-leaderboard-list" id="jetpackLeaderboardList">
@@ -2696,7 +2853,7 @@ header .traveler-container{display:none!important}
         </div>
         <!-- Блок 3: Робота з картою -->
         <div class="map-activity-card">
-          <div style="font-weight:900;color:#0369a1;font-size:14px;">🗺️ Географічний детектив</div>
+          <div style="font-weight:900;color:#0369a1;font-size:14px;"><i class="ph ph-map-pin-line"></i> Географічний детектив</div>
           <div class="map-task" id="mapTask">Завантаження завдання...</div>
           <div id="worldMap"></div>
           <div class="map-status" id="mapStatus">Натисніть на карту там, де розташована потрібна країна.</div>
@@ -2704,7 +2861,7 @@ header .traveler-container{display:none!important}
 
         <!-- Блок 4: Історична хронологія -->
         <div class="history-activity-card">
-          <div style="font-weight:900;color:#6b2f1f;font-size:14px;">📜 Історичний хронолог</div>
+          <div style="font-weight:900;color:#6b2f1f;font-size:14px;"><i class="ph ph-clock-counter-clockwise"></i> Історичний хронолог</div>
           <div class="history-task">Оберіть правильний рік історичної події</div>
           <div class="history-question" id="historyActivityQuestion">Завантаження завдання...</div>
           <div class="history-options" id="historyActivityOptions"></div>
@@ -2715,9 +2872,9 @@ header .traveler-container{display:none!important}
 
         <!-- Блок 5: Прапори світу -->
         <div class="flags-activity-card" id="flagsGame">
-          <div style="font-weight:900;color:#7c2d12;font-size:14px;">🚩 Прапори світу</div>
+          <div style="font-weight:900;color:#7c2d12;font-size:14px;"><i class="ph ph-flag"></i> Прапори світу</div>
           <div class="flags-task">Якій країні належить цей прапор?</div>
-          <div id="flagsDisplay" aria-label="Прапор країни">🌍</div>
+          <div id="flagsDisplay" aria-label="Прапор країни"><i class="ph ph-globe-hemisphere-east" aria-hidden="true"></i></div>
           <div id="flagsOptions" class="flags-options"></div>
           <div id="flagsStatus" class="flags-status">Оберіть правильну відповідь.</div>
         </div>
@@ -2725,35 +2882,35 @@ header .traveler-container{display:none!important}
         <div class="escape-catalog-wrap">
           <div class="escape-catalog-head">
             <div>
-              <h4>🏃 Втечі з минулого</h4>
+              <h4><span class="catalog-ico"><i class="ph ph-person-simple-run"></i></span> Втечі з минулого</h4>
               <p>Кожну втечу можна пройти один раз на тиждень. У кожній темі 20 запитань (80 варіантів відповідей): чотири тижні поспіль питання не повторюються. Кожна місія має власне тематичне зображення з Wikipedia.</p>
             </div>
-            <div style="font-size:9px;font-weight:900;color:#8a7465;">60 історичних місій • 20 запитань на тему</div>
+            <div>60 місій · 20 питань на тему</div>
           </div>
           <div class="escape-catalog" id="escapeCatalog"></div>
-          <div class="escape-login-note" id="escapeLoginNote">🔐 Щоб тижневе блокування працювало коректно, увійдіть через Google.</div>
+          <div class="escape-login-note" id="escapeLoginNote"><i class="ph ph-lock-key" aria-hidden="true"></i> Щоб тижневе блокування працювало коректно, увійдіть через Google.</div>
         </div>
 
         <!-- Блок 6: Втеча з минулого -->
         <div class="escape-past-card" id="escapePastGame">
           <div class="escape-past-head">
             <div>
-              <div class="escape-past-kicker">🏃 Історичний escape room</div>
+              <div class="escape-past-kicker"><i class="ph ph-person-simple-run"></i> Історичний escape room</div>
               <div class="escape-past-title" id="escapeGameTitle">Втеча з минулого: Київ, 1240 рік</div>
               <div class="escape-past-subtitle" id="escapeGameSubtitle">Пройдіть п’ять історичних точок і знайдіть шлях із минулого.</div>
             </div>
             <div class="escape-hud">
-              <span id="escapeHearts">❤️❤️❤️</span>
-              <span>⭐ <b id="escapeScore">0</b>/10</span>
-              <span>📍 <b id="escapeStageCounter">1</b>/5</span>
+              <span id="escapeHearts"><i class="ph ph-heart" aria-hidden="true"></i><i class="ph ph-heart" aria-hidden="true"></i><i class="ph ph-heart" aria-hidden="true"></i></span>
+              <span><i class="ph ph-star" aria-hidden="true"></i> <b id="escapeScore">0</b>/10</span>
+              <span><i class="ph ph-map-pin" aria-hidden="true"></i> <b id="escapeStageCounter">1</b>/5</span>
             </div>
           </div>
 
           <div class="escape-scene" aria-label="Стилізована панорама Києва 1240 року">
             <div id="escapeSceneTheme" style="position:absolute;inset:0;z-index:1;pointer-events:none;display:flex;align-items:flex-start;justify-content:flex-start;padding:12px;">
-              <div id="escapeSceneBadge" style="padding:7px 10px;border-radius:10px;background:rgba(15,23,42,.72);border:1px solid rgba(255,255,255,.18);font-size:11px;font-weight:950;color:#fff;backdrop-filter:blur(5px);">🏰 Київ, 1240</div>
+              <div id="escapeSceneBadge" style="padding:7px 10px;border-radius:10px;background:rgba(15,23,42,.72);border:1px solid rgba(255,255,255,.18);font-size:11px;font-weight:950;color:#fff;backdrop-filter:blur(5px);"><i class="ph ph-castle-turret" aria-hidden="true"></i> Київ, 1240</div>
             </div>
-            <div class="escape-torch">🔥</div>
+            <div class="escape-torch"><i class="ph ph-fire" aria-hidden="true"></i></div>
             <svg viewBox="0 0 900 260" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
               <defs>
                 <linearGradient id="escapeSky" x1="0" y1="0" x2="0" y2="1">
@@ -2818,18 +2975,18 @@ header .traveler-container{display:none!important}
               <path d="M214 222 C305 195 355 222 438 194 C528 164 604 211 702 190" fill="none" stroke="#facc15" stroke-width="4" stroke-dasharray="10 8" opacity=".78"/>
               <circle id="escapeMapMarker" cx="214" cy="222" r="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="4" filter="url(#escapeGlow)"/>
             </svg>
-            <div class="escape-scene-label" id="escapeSceneLabel">📍 Золоті ворота — початок шляху</div>
+            <div class="escape-scene-label" id="escapeSceneLabel"><i class="ph ph-map-pin" aria-hidden="true"></i> Золоті ворота — початок шляху</div>
           </div>
 
           <div class="escape-route" id="escapeRoute">
-            <div class="escape-route-step active" data-escape-step="0"><div class="escape-route-dot">🚪</div><div class="escape-route-name">Золоті ворота</div></div>
-            <div class="escape-route-step" data-escape-step="1"><div class="escape-route-dot">🛡️</div><div class="escape-route-name">Оборона</div></div>
-            <div class="escape-route-step" data-escape-step="2"><div class="escape-route-dot">🐎</div><div class="escape-route-name">Ворог</div></div>
-            <div class="escape-route-step" data-escape-step="3"><div class="escape-route-dot">⛪</div><div class="escape-route-name">Десятинна</div></div>
-            <div class="escape-route-step" data-escape-step="4"><div class="escape-route-dot">🌊</div><div class="escape-route-name">Дніпро</div></div>
+            <div class="escape-route-step active" data-escape-step="0"><div class="escape-route-dot"><i class="ph ph-door-open" aria-hidden="true"></i></div><div class="escape-route-name">Золоті ворота</div></div>
+            <div class="escape-route-step" data-escape-step="1"><div class="escape-route-dot"><i class="ph ph-shield" aria-hidden="true"></i></div><div class="escape-route-name">Оборона</div></div>
+            <div class="escape-route-step" data-escape-step="2"><div class="escape-route-dot"><i class="ph ph-horse" aria-hidden="true"></i></div><div class="escape-route-name">Ворог</div></div>
+            <div class="escape-route-step" data-escape-step="3"><div class="escape-route-dot"><i class="ph ph-church" aria-hidden="true"></i></div><div class="escape-route-name">Десятинна</div></div>
+            <div class="escape-route-step" data-escape-step="4"><div class="escape-route-dot"><i class="ph ph-waves" aria-hidden="true"></i></div><div class="escape-route-name">Дніпро</div></div>
           </div>
 
-          <div class="escape-week-lock" id="escapeWeekLock">🔒 Цю втечу вже пройдено цього тижня. Вона відкриється з початком нового тижня.</div>
+          <div class="escape-week-lock" id="escapeWeekLock"><i class="ph ph-lock" aria-hidden="true"></i> Цю втечу вже пройдено цього тижня. Вона відкриється з початком нового тижня.</div>
 
           <div class="escape-mission-panel">
             <div id="escapeGamePlay">
@@ -2838,22 +2995,34 @@ header .traveler-container{display:none!important}
               <div class="escape-options" id="escapeOptions"></div>
               <div class="escape-feedback" id="escapeFeedback">За кожен етап можна отримати до 2 балів у тижневий рейтинг. Після завершення тема стає сірою до нового тижня. Наступного тижня відкриється новий набір із 5 питань. Упродовж 4 тижнів жодне питання цієї теми не повторюється.</div>
               <div class="escape-actions">
-                <button class="escape-btn escape-btn-secondary" id="escapeRestartBtn" type="button">↻ Спочатку</button>
+                <button class="escape-btn escape-btn-secondary" id="escapeRestartBtn" type="button"><i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i> Спочатку</button>
                 <button class="escape-btn escape-btn-primary" id="escapeNextBtn" type="button">Почати місію</button>
               </div>
             </div>
 
             <div class="escape-complete" id="escapeComplete">
-              <div class="escape-complete-badge" id="escapeCompleteBadge">🏆</div>
+              <div class="escape-complete-badge" id="escapeCompleteBadge"><i class="ph ph-trophy" aria-hidden="true"></i></div>
               <h4 id="escapeCompleteTitle">Втечу завершено!</h4>
               <p id="escapeCompleteText">Місію завершено. Ви пройшли п’ять історичних точок і дісталися Дніпра.</p>
-              <div class="escape-reward">⭐ Результат: <span id="escapeFinalScore">0/10</span></div>
+              <div class="escape-reward"><i class="ph ph-star" aria-hidden="true"></i> Результат: <span id="escapeFinalScore">0/10</span></div>
               <div style="margin-top:12px;">
                 <button class="escape-btn escape-btn-primary" id="escapePlayAgainBtn" type="button" style="max-width:260px;">Пройти ще раз</button>
               </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="cta-copy">
+        <span class="section-kicker"><i class="ph ph-compass"></i> Наступний крок</span>
+        <h2>Готовий вирушити у власну подорож?</h2>
+        <p>Обери предмет, відкрий першу тему й додай її у свій маршрут. А якщо хочеш перевірити сили — почни з тестів НМТ або виклич однокласника на історичну дуель.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn-gold" href="history.html"><i class="ph ph-bank"></i> До історії</a>
+        <a class="btn-outline-light" href="geography.html"><i class="ph ph-globe"></i> До географії</a>
       </div>
     </section>
 
@@ -2875,9 +3044,9 @@ header .traveler-container{display:none!important}
   <footer style="background: #1e293b; color: #ffffff; padding: 30px 20px; text-align: center; margin-top: 40px; border-top: 4px solid #2563eb;">
     <h3 style="margin-bottom: 15px; font-size: 18px; font-weight: 700;">Приєднуйтесь до моїх спільнот</h3>
     <div style="display: flex; justify-content: center; gap: 20px; margin-bottom: 15px;">
-      <a href="https://www.instagram.com/matilda.poetry?igsh=MXNkeWo5anFmd2k0Nw%3D%3D&utm_source=qr" target="_blank" title="Instagram" style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: #e1306c; border-radius: 50%; color: #ffffff; text-decoration: none; font-size: 22px;"><i class="fa-brands fa-instagram"></i></a>
-      <a href="https://www.tiktok.com/@matilda.poetry?_r=1&_t=ZS-98cZEDGY3ym" target="_blank" title="TikTok" style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: #000000; border: 1px solid #333333; border-radius: 50%; color: #ffffff; text-decoration: none; font-size: 22px;"><i class="fa-brands fa-tiktok"></i></a>
-      <a href="https://www.facebook.com/share/1ETNyD3yDX/?mibextid=wwXIfr" target="_blank" title="Facebook" style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: #1877f2; border-radius: 50%; color: #ffffff; text-decoration: none; font-size: 22px;"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="https://www.instagram.com/matilda.poetry?igsh=MXNkeWo5anFmd2k0Nw%3D%3D&utm_source=qr" target="_blank" title="Instagram" style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: #e1306c; border-radius: 50%; color: #ffffff; text-decoration: none; font-size: 22px;"><i class="ph ph-instagram-logo"></i></a>
+      <a href="https://www.tiktok.com/@matilda.poetry?_r=1&_t=ZS-98cZEDGY3ym" target="_blank" title="TikTok" style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: #000000; border: 1px solid #333333; border-radius: 50%; color: #ffffff; text-decoration: none; font-size: 22px;"><i class="ph ph-tiktok-logo"></i></a>
+      <a href="https://www.facebook.com/share/1ETNyD3yDX/?mibextid=wwXIfr" target="_blank" title="Facebook" style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: #1877f2; border-radius: 50%; color: #ffffff; text-decoration: none; font-size: 22px;"><i class="ph ph-facebook-logo"></i></a>
     </div>
     <p style="font-size: 13px; color: #94a3b8; margin: 0;">© Сергій Мовчан • Освітній Портал «Історія і географія БЕЗ МЕЖ»</p>
   <p class="footer-teacher-line">Вчитель Дмитрушківського ліцею</p>
@@ -3052,12 +3221,12 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
       const card = document.getElementById('escapePastGame');
       if (title) title.textContent = scenario.fullTitle;
       if (subtitle) subtitle.textContent = scenario.subtitle;
-      if (label) label.textContent = scenario.scene;
+      if (label) label.textContent = escapePlainText(scenario.scene);
       if (card) card.style.background = `radial-gradient(circle at 12% 5%, rgba(250,204,21,.16), transparent 26%), linear-gradient(135deg,#20150f 0%,${scenario.tint} 47%,#18324b 100%)`;
 
       const sceneBadge = document.getElementById('escapeSceneBadge');
       const sceneSvg = document.querySelector('#escapePastGame .escape-scene svg');
-      if (sceneBadge) sceneBadge.textContent = `${scenario.icon} ${scenario.title} · ${scenario.era}`;
+      if (sceneBadge) sceneBadge.innerHTML = `${escapeIconHtml(scenario.icon)} ${scenario.title} · ${scenario.era}`;
       if (sceneSvg) {
         sceneSvg.style.filter = scenario.id === 'kyiv1240' ? 'none' : `sepia(.18) saturate(.85) hue-rotate(${Math.abs(scenario.id.length * 17) % 90}deg)`;
         sceneSvg.style.opacity = scenario.id === 'kyiv1240' ? '1' : '.78';
@@ -3067,7 +3236,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
         const stage = escapePastStages[i];
         const dot = node.querySelector('.escape-route-dot');
         const name = node.querySelector('.escape-route-name');
-        if (dot) dot.textContent = stage?.icon || '•';
+        if (dot) dot.innerHTML = escapeIconHtml(stage?.icon || '•');
         if (name) name.textContent = stage?.label || `Етап ${i+1}`;
       });
 
@@ -3100,6 +3269,14 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
       });
     }
 
+    const escapeIconMap = {'🪨':'mountains','🏛️':'bank','🏰':'castle-turret','⛵':'sailboat','🌍':'globe-hemisphere-east','🇺🇦':'flag','🇫🇷':'flag','🇪🇺':'flag','🔥':'fire','🧑‍🦱':'user','🎨':'palette','🦬':'paw-print','🏹':'crosshair','🌾':'plant','🏺':'jar','🗡️':'sword','𓂀':'eye','📜':'scroll','🦉':'bird','🛡️':'shield','⚔️':'sword','👑':'crown','🦅':'bird','⚓':'anchor','🕊️':'bird','📚':'books','🦁':'paw-print','🕍':'bank','✝️':'cross','🏘️':'buildings','🐎':'horse','📖':'book-open','🪶':'feather','🗽':'building','🏭':'factory','🎖️':'medal','🌐':'globe','❄️':'snowflake','🤝':'handshake','📰':'newspaper','🕯️':'lamp','☢️':'radioactive','📘':'book-open','🟧':'circle','📱':'device-mobile','🌱':'plant','🎭':'mask-happy','⏳':'hourglass','📍':'map-pin','👤':'user','🏁':'flag-checkered','🏆':'trophy','✓':'check','💔':'heart-break','🔒':'lock','🔐':'lock-key','🏳️':'flag'};
+    const escapeIconRe = new RegExp(Object.keys(escapeIconMap).sort((a,b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'gu');
+    function escapeIconHtml(value) {
+      return String(value || '').replace(escapeIconRe, m => `<i class="ph ph-${escapeIconMap[m]}" aria-hidden="true"></i>`);
+    }
+    function escapePlainText(value) {
+      return String(value || '').replace(escapeIconRe, '').replace(/\s+/g, ' ').trim();
+    }
     function renderEscapeCatalog() {
       const box = document.getElementById('escapeCatalog');
       if (!box) return;
@@ -3108,17 +3285,23 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
       const loginNote = document.getElementById('escapeLoginNote');
       if (loginNote) loginNote.style.display = loggedIn ? 'none' : 'block';
 
+      const currentScenario = escapeScenarios.find(s => s.id === escapeCurrentScenarioId);
+      const openPeriodId = currentScenario?.period || escapePeriods[0]?.id;
       box.innerHTML = escapePeriods.map(period => {
         const missions = escapeScenarios.filter(s=>s.period===period.id);
-        return `<section class="escape-period-block" data-period="${period.id}">
-          <div class="escape-period-head"><div><span>${period.icon}</span><div><h5>${period.title}</h5><p>${period.description}</p></div></div><b>${missions.length} втеч</b></div>
-          <div class="escape-period-grid">${missions.map((s,missionIndex)=>{
+        const isOpen = period.id === openPeriodId;
+        return `<section class="escape-period-block${isOpen?' is-open':''}" data-period="${period.id}">
+          <div class="escape-period-head" role="button" tabindex="0" aria-expanded="${isOpen}" aria-controls="escape-period-grid-${period.id}">
+            <div><span>${escapeIconHtml(period.icon)}</span><div><h5>${period.title}</h5><p>${period.description}</p></div></div>
+            <span class="escape-period-meta"><b>${missions.length} втеч</b><i class="ph ph-caret-down escape-period-chevron" aria-hidden="true"></i></span>
+          </div>
+          <div class="escape-period-grid" id="escape-period-grid-${period.id}"${isOpen?'':' hidden'}>${missions.map((s,missionIndex)=>{
             const locked = loggedIn && isEscapeCompletedThisWeek(s.id);
             const failed = locked && isEscapeFailedThisWeek(s.id);
             const active = s.id === escapeCurrentScenarioId;
             return `<button type="button" class="escape-chapter ${locked?'locked':''} ${active?'active':''}" data-escape-id="${s.id}" ${locked?'disabled':''}>
-              <span class="escape-card-media" data-escape-card-photo="${s.id}"><span class="escape-card-skeleton"></span><span class="escape-card-fallback">${s.icon}</span><span class="escape-chapter-status">${locked?(failed?'💔 3 життя втрачено':'✓ до понеділка'):'1× на тиждень'}</span><span class="escape-card-source">Wikipedia</span></span>
-              <span class="escape-card-body"><span class="escape-card-topline"><span class="escape-chapter-icon">${s.icon}</span><span class="escape-card-number">Місія ${missionIndex+1}</span></span><span class="escape-chapter-title">${s.title}</span><span class="escape-chapter-era">${s.era}</span></span>
+              <span class="escape-card-media" data-escape-card-photo="${s.id}"><span class="escape-card-skeleton"></span><span class="escape-card-fallback">${escapeIconHtml(s.icon)}</span><span class="escape-chapter-status">${locked?(failed?'<i class="ph ph-heart-break" aria-hidden="true"></i> 3 життя втрачено':'<i class="ph ph-check" aria-hidden="true"></i> до понеділка'):'1× на тиждень'}</span><span class="escape-card-source">Wikipedia</span></span>
+              <span class="escape-card-body"><span class="escape-card-topline"><span class="escape-chapter-icon">${escapeIconHtml(s.icon)}</span><span class="escape-card-number">Місія ${missionIndex+1}</span></span><span class="escape-chapter-title">${s.title}</span><span class="escape-chapter-era">${s.era}</span></span>
             </button>`;
           }).join('')}</div>
         </section>`;
@@ -3131,6 +3314,31 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
           if (!scenario || isEscapeCompletedThisWeek(id)) return;
           prepareEscapeScenario(scenario);
           document.getElementById('escapePastGame')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+        });
+      });
+      box.querySelectorAll('.escape-period-head').forEach(head => {
+        const togglePeriod = () => {
+          const block = head.closest('.escape-period-block');
+          if (!block) return;
+          const willOpen = !block.classList.contains('is-open');
+          box.querySelectorAll('.escape-period-block.is-open').forEach(openBlock => {
+            if (openBlock === block) return;
+            openBlock.classList.remove('is-open');
+            openBlock.querySelector('.escape-period-head')?.setAttribute('aria-expanded', 'false');
+            const otherGrid = openBlock.querySelector('.escape-period-grid');
+            if (otherGrid) otherGrid.hidden = true;
+          });
+          block.classList.toggle('is-open', willOpen);
+          head.setAttribute('aria-expanded', String(willOpen));
+          const grid = block.querySelector('.escape-period-grid');
+          if (grid) grid.hidden = !willOpen;
+        };
+        head.addEventListener('click', togglePeriod);
+        head.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            togglePeriod();
+          }
         });
       });
       restoreEscapeCatalogScroll(box);
@@ -3155,7 +3363,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
       if (!loggedIn) {
         const feedback = document.getElementById('escapeFeedback');
         if (feedback && escapeStage < 0) {
-          feedback.textContent = '🔐 Увійдіть через Google перед початком: кожну втечу можна завершити лише один раз на тиждень.';
+          feedback.innerHTML = '<i class="ph ph-lock-key" aria-hidden="true"></i> Увійдіть через Google перед початком: кожну втечу можна завершити лише один раз на тиждень.';
         }
       }
     }
@@ -3182,7 +3390,9 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
 
     function updateEscapeHud() {
       const el = escapeEls();
-      if (el.hearts) el.hearts.textContent = escapeHearts > 0 ? '❤️'.repeat(escapeHearts) : '💔';
+      if (el.hearts) el.hearts.innerHTML = escapeHearts > 0
+        ? '<i class="ph ph-heart" aria-hidden="true"></i>'.repeat(escapeHearts)
+        : '<i class="ph ph-heart-break" aria-hidden="true"></i>';
       if (el.score) el.score.textContent = escapeScore;
       if (el.counter) el.counter.textContent = Math.min(5, Math.max(1, escapeStage + 1));
     }
@@ -3636,7 +3846,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
         console.warn('Escape Wikipedia image:', err);
         wrap.innerHTML = `
           <div class="escape-photo-fallback">
-            <div class="escape-photo-fallback-icon">${escapeCurrentScenario.icon}</div>
+            <div class="escape-photo-fallback-icon">${escapeIconHtml(escapeCurrentScenario.icon)}</div>
             <strong>${escapeCurrentScenario.title}</strong>
             <span>Не вдалося завантажити фото. Перевірте інтернет і оновіть сторінку.</span>
           </div>
@@ -3662,7 +3872,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
       escapeFirstTry = true;
       el.complete?.classList.remove('show');
       if (el.play) el.play.style.display = '';
-      el.story.textContent = `${escapeCurrentScenario.scene}. Пройдіть цей етап, щоб рухатися далі.`;
+      el.story.textContent = `${escapePlainText(escapeCurrentScenario.scene)}. Пройдіть цей етап, щоб рухатися далі.`;
       el.question.textContent = stage.question;
       renderEscapeQuestionScene(stage);
       el.feedback.textContent = 'Оберіть відповідь. За правильну відповідь із першої спроби — 2 бали.';
@@ -3732,9 +3942,9 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
         escapeHearts = Math.max(0, escapeHearts - 1);
         clickedBtn.classList.add('wrong');
         clickedBtn.disabled = true;
-        el.feedback.textContent = escapeHearts > 0
-          ? '❌ Неправильно. Спробуйте інший варіант — тепер за етап можна отримати 1 бал.'
-          : '💔 Усі 3 життя втрачено. Фіксую завершення спроби у Firebase…';
+        el.feedback.innerHTML = escapeHearts > 0
+          ? '<i class="ph ph-x-circle" aria-hidden="true"></i> Неправильно. Спробуйте інший варіант — тепер за етап можна отримати 1 бал.'
+          : '<i class="ph ph-heart-break" aria-hidden="true"></i> Усі 3 життя втрачено. Фіксую завершення спроби у Firebase…';
         el.feedback.style.background = '#fee2e2';
         el.feedback.style.color = '#991b1b';
         updateEscapeHud();
@@ -3765,7 +3975,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
       try {
         const result = await window.portalScore?.completeEscapeGame?.(scenarioId, escapePastStages.map(stage => stage.baseId));
         if (!result?.ok) {
-          el.feedback.textContent = '⚠️ Не вдалося зафіксувати завершення. Перевірте інтернет і спробуйте завершити ще раз.';
+          el.feedback.innerHTML = '<i class="ph ph-warning" aria-hidden="true"></i> Не вдалося зафіксувати завершення. Перевірте інтернет і спробуйте завершити ще раз.';
           return;
         }
         escapeWeeklyCompleted[`${escapeWeekKey()}_${scenarioId}`] = Date.now();
@@ -3779,7 +3989,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
       const completeTitle = document.getElementById('escapeCompleteTitle');
       const completeBadge = document.getElementById('escapeCompleteBadge');
       if (completeTitle) completeTitle.textContent = `Втечу «${escapeCurrentScenario.title}» завершено!`;
-      if (completeBadge) completeBadge.textContent = escapeCurrentScenario.icon || '🏆';
+      if (completeBadge) completeBadge.innerHTML = escapeIconHtml(escapeCurrentScenario.icon || '🏆');
       if (el.finalScore) el.finalScore.textContent = `${escapeScore}/10`;
       if (el.completeText) {
         el.completeText.textContent = `Місію «${escapeCurrentScenario.title}» завершено. Ця втеча заблокована для вас до початку нового тижня.`;
@@ -3833,9 +4043,9 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
         : 'Оберіть втечу з каталогу.';
       if (el.options) el.options.innerHTML = '';
       if (el.feedback) {
-        el.feedback.textContent = window.currentUserUid
+        el.feedback.innerHTML = window.currentUserUid
           ? 'Кожну втечу можна пройти лише один раз на тиждень. Максимум — 10 балів.'
-          : '🔐 Увійдіть через Google, щоб почати: кожну втечу можна пройти лише один раз на тиждень.';
+          : '<i class="ph ph-lock-key" aria-hidden="true"></i> Увійдіть через Google, щоб почати: кожну втечу можна пройти лише один раз на тиждень.';
         el.feedback.style.background = '#f8fafc';
         el.feedback.style.color = '#475569';
       }
@@ -3844,7 +4054,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
         el.next.disabled = false;
       }
       if (el.restart) el.restart.disabled = false;
-      if (el.sceneLabel && escapeCurrentScenario) el.sceneLabel.textContent = escapeCurrentScenario.scene;
+      if (el.sceneLabel && escapeCurrentScenario) el.sceneLabel.textContent = escapePlainText(escapeCurrentScenario.scene);
       if (escapePastStages[0]) renderEscapeQuestionScene(escapePastStages[0]);
       updateEscapeRoute();
       moveEscapeMarker(0);
@@ -4100,8 +4310,9 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
       const selected=jetpackSelected();
       grid.innerHTML=JETPACK_SKINS.map(skin=>{
         const owned=jetpackOwned(skin.id),active=selected.id===skin.id;
-        const status=active?'✓ Обрано':owned?'Одягнути':`🪙 ${skin.price}`;
-        return `<button type="button" class="jetpack-skin-card ${active?'selected':''} ${owned?'':'locked'}" data-jetpack-skin="${skin.id}" aria-label="${escapeHtml(skin.name)} — ${status}"><span class="jetpack-skin-rarity" style="background:${skin.color}"></span><img data-src="${skin.asset}" loading="lazy" decoding="async" alt=""><strong>${escapeHtml(skin.name)}</strong><small>${escapeHtml(skin.rarity)} · ${status}</small></button>`;
+        const statusText=active?'Обрано':owned?'Одягнути':`${skin.price} монет`;
+        const statusIcon=active?'<i class="ph ph-check" aria-hidden="true"></i> ':owned?'':`<i class="ph ph-coins" aria-hidden="true"></i> `;
+        return `<button type="button" class="jetpack-skin-card ${active?'selected':''} ${owned?'':'locked'}" data-jetpack-skin="${skin.id}" aria-label="${escapeHtml(skin.name)} — ${statusText}"><span class="jetpack-skin-rarity" style="background:${skin.color}"></span><img data-src="${skin.asset}" loading="lazy" decoding="async" alt=""><strong>${escapeHtml(skin.name)}</strong><small>${escapeHtml(skin.rarity)} · ${statusIcon}${statusText}</small></button>`;
       }).join('');
       const overlaySkin=document.getElementById('jetpackOverlaySkin');
       if(overlaySkin)overlaySkin.dataset.src=selected.asset;
@@ -4379,7 +4590,10 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
             alert('Не вдалося відкрити вхід Google. Перевірте, чи дозволені спливаючі вікна для цього сайту.');
           }
         } else if (error?.code === 'auth/unauthorized-domain') {
-          alert(`Google-вхід заблокований для домену ${location.hostname}. Додайте цей домен у Firebase Authentication → Settings → Authorized domains.`);
+          const hint = location.hostname === '127.0.0.1'
+            ? 'Локально відкрийте сайт через http://localhost:8000/ — цей домен уже дозволений у Firebase.'
+            : `Додайте домен ${location.hostname} у Firebase Authentication → Settings → Authorized domains.`;
+          alert(`Google-вхід заблокований для домену ${location.hostname}. ${hint}`);
         } else if (error?.code !== 'auth/popup-closed-by-user' && error?.code !== 'auth/cancelled-popup-request') {
           const code = error?.code ? ` (${error.code})` : '';
           alert('Помилка входу через Google' + code + ': ' + (error?.message || error));
@@ -4403,11 +4617,11 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
       const authBox = document.getElementById('authBox');
       if (!authBox || !authBox.querySelector('.auth-checking')) return;
       if (auth.currentUser) return;
-      authBox.innerHTML = '<button id="googleLoginBtn" type="button" class="user-login-btn google-signin-btn"><span class="google-mark" aria-hidden="true">G</span><span class="google-signin-copy"><strong>Увійти через Google</strong><small>Бали та прогрес збережуться</small></span><i class="fas fa-arrow-right google-signin-arrow" aria-hidden="true"></i></button>';
+      authBox.innerHTML = '<button id="googleLoginBtn" type="button" class="user-login-btn google-signin-btn"><span class="google-mark" aria-hidden="true">G</span><span class="google-signin-copy"><strong>Увійти через Google</strong><small>Бали та прогрес збережуться</small></span><i class="ph ph-arrow-right google-signin-arrow" aria-hidden="true"></i></button>';
       document.getElementById('googleLoginBtn')?.addEventListener('click', () => window.loginWithGoogle());
       const leaderboard = document.getElementById('leaderboardList');
       if (leaderboard && /Завантажуємо таблицю активності/.test(leaderboard.textContent || '')) {
-        leaderboard.innerHTML = '<div class="leaderboard-item"><div class="student-info"><span>🔐 Увійдіть через Google, щоб побачити таблицю активності.</span></div></div>';
+        leaderboard.innerHTML = '<div class="leaderboard-item"><div class="student-info"><span><i class="ph ph-lock-key" aria-hidden="true"></i> Увійдіть через Google, щоб побачити таблицю активності.</span></div></div>';
       }
     }, 4500);
 
@@ -4445,7 +4659,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
       const m = Math.floor((diff / 60000) % 60);
       const s = Math.floor((diff / 1000) % 60);
       const badge = document.getElementById('weekResetTimer');
-      if (badge) badge.innerHTML = `<i class="fa-regular fa-clock"></i> До завершення тижня: ${d}д ${h}г ${m}хв ${s}с`;
+      if (badge) badge.innerHTML = `<i class="ph ph-clock"></i> До завершення тижня: ${d}д ${h}г ${m}хв ${s}с`;
     }
     updateWeekTimer();
     setInterval(updateWeekTimer, 1000);
@@ -4565,22 +4779,22 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
       const body = document.getElementById('studentDetailsBody');
       if (!modal || !title || !body) return;
       const nmtH = Number(student.nmt_history_score)||0, nmtG = Number(student.nmt_geography_score)||0;
-      title.textContent = `📊 ${student.name || student.displayName || student.email || 'Учень'}`;
+      title.innerHTML = `<i class="ph ph-chart-bar" aria-hidden="true"></i> ${student.name || student.displayName || student.email || 'Учень'}`;
       subtitle.textContent = `Загальні результати та результат поточного тижня`;
       const cards = [
-        ['🏆 Загальні бали', Number(student.score)||0],
-        ['🪙 Коіни', `${getStudentCoinBalance(student)} коінів`],
-        ['📅 За цей тиждень', Number(student.week_score)||0],
-        ['🏛️ Історія', Number(student.total_history_points)||0],
-        ['🌍 Географія', Number(student.total_geography_points)||0],
-        ['📝 НМТ — історія', nmtH],
-        ['📝 НМТ — географія', nmtG],
-        ['🎯 Правда чи Брехня', Number(student.truth_or_lie_points)||0],
-        ['🗺️ Географічна карта', Number(student.map_activity_points)||0],
-        ['⏳ Історичний хронолог', Number(student.history_activity_points)||0],
-        ['🚩 Прапори', Number(student.flags_points)||0],
-        ['🏃 Втеча з минулого', Number(student.escape_points)||0],
-        ['🚀 Рекорд Jetpack Run', `${Number(student.jetpack_best)||0} м`]
+        ['<i class="ph ph-trophy" aria-hidden="true"></i> Загальні бали', Number(student.score)||0],
+        ['<i class="ph ph-coins" aria-hidden="true"></i> Коіни', `${getStudentCoinBalance(student)} коінів`],
+        ['<i class="ph ph-calendar-blank" aria-hidden="true"></i> За цей тиждень', Number(student.week_score)||0],
+        ['<i class="ph ph-bank" aria-hidden="true"></i> Історія', Number(student.total_history_points)||0],
+        ['<i class="ph ph-globe-hemisphere-east" aria-hidden="true"></i> Географія', Number(student.total_geography_points)||0],
+        ['<i class="ph ph-exam" aria-hidden="true"></i> НМТ — історія', nmtH],
+        ['<i class="ph ph-exam" aria-hidden="true"></i> НМТ — географія', nmtG],
+        ['<i class="ph ph-target" aria-hidden="true"></i> Правда чи Брехня', Number(student.truth_or_lie_points)||0],
+        ['<i class="ph ph-map-trifold" aria-hidden="true"></i> Географічна карта', Number(student.map_activity_points)||0],
+        ['<i class="ph ph-hourglass" aria-hidden="true"></i> Історичний хронолог', Number(student.history_activity_points)||0],
+        ['<i class="ph ph-flag-banner" aria-hidden="true"></i> Прапори', Number(student.flags_points)||0],
+        ['<i class="ph ph-person-simple-run" aria-hidden="true"></i> Втеча з минулого', Number(student.escape_points)||0],
+        ['<i class="ph ph-rocket-launch" aria-hidden="true"></i> Рекорд Jetpack Run', `${Number(student.jetpack_best)||0} м`]
       ];
       const weekly = [
         ['Історія', Number(student.week_history_points)||0],
@@ -4593,7 +4807,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
         ['Втеча з минулого', Number(student.week_escape_points)||0]
       ];
       const characterHero=`<div class="student-character-hero">${characterAvatarMarkup(student.portal_character||CHARACTER_DEFAULT)}<div><strong>Персонаж учня</strong><span>Нижче — детальна розшифровка, за які активності отримано бали.</span></div></div>`;
-      body.innerHTML = `${characterHero}<h4 style="margin:0 0 10px;color:#475569;">Усього</h4><div class="stats-grid">${cards.map(c=>`<div class="stats-card"><small>${c[0]}</small><strong>${c[1]}${typeof c[1]==='number'?' балів':''}</strong></div>`).join('')}</div><h4 style="margin:20px 0 10px;color:#475569;">Розшифровка за поточний тиждень</h4><div class="stats-grid">${weekly.map(c=>`<div class="stats-card"><small>${c[0]}</small><strong>${c[1]} балів</strong></div>`).join('')}</div>${student.truth_or_lie_locked_until && Number(student.truth_or_lie_locked_until)>Date.now()?`<div class="anti-cheat-badge">🔒 «Правда чи Брехня» заблоковано до ${new Date(Number(student.truth_or_lie_locked_until)).toLocaleString('uk-UA')}</div>`:''}`;
+      body.innerHTML = `${characterHero}<h4 style="margin:0 0 10px;color:#475569;">Усього</h4><div class="stats-grid">${cards.map(c=>`<div class="stats-card"><small>${c[0]}</small><strong>${c[1]}${typeof c[1]==='number'?' балів':''}</strong></div>`).join('')}</div><h4 style="margin:20px 0 10px;color:#475569;">Розшифровка за поточний тиждень</h4><div class="stats-grid">${weekly.map(c=>`<div class="stats-card"><small>${c[0]}</small><strong>${c[1]} балів</strong></div>`).join('')}</div>${student.truth_or_lie_locked_until && Number(student.truth_or_lie_locked_until)>Date.now()?`<div class="anti-cheat-badge"><i class="ph ph-lock" aria-hidden="true"></i> «Правда чи Брехня» заблоковано до ${new Date(Number(student.truth_or_lie_locked_until)).toLocaleString('uk-UA')}</div>`:''}`;
       modal.style.display = 'flex';
     };
 
@@ -4641,7 +4855,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
           </div>
           <div class="portal-rank-rewards" aria-label="Бали та коіни учня">
             <span class="portal-rank-score"><strong>${score}</strong><small>балів</small></span>
-            <span class="portal-rank-coins"><strong>🪙 ${coins}</strong><small>коінів</small></span>
+            <span class="portal-rank-coins"><strong><i class="ph ph-coins" aria-hidden="true"></i> ${coins}</strong><small>коінів</small></span>
           </div>
         </div>`;
       }).join('');
@@ -4650,11 +4864,12 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
     function updateCurrentScoreBadge(score) {
       const badge = document.getElementById('currentUserScore');
       if (badge) badge.textContent = `${Number(score) || 0} балів`;
+      if (badge) badge.style.color = '#101114';
     }
 
     function updateCurrentCoinBadge(coins) {
       const badge = document.getElementById('currentUserCoins');
-      if (badge) badge.textContent = `🪙 ${Math.max(0, Math.floor(Number(coins) || 0))}`;
+      if (badge) badge.innerHTML = `<i class="ph ph-coins" aria-hidden="true"></i> ${Math.max(0, Math.floor(Number(coins) || 0))}`;
     }
 
     function renderSundayWinner(rawUsers) {
@@ -4824,7 +5039,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
         console.warn('Firebase чат:', error);
         const chatBox = document.getElementById('chatMessages');
         if (chatBox && !(window.chatData || []).length) {
-          chatBox.innerHTML = '<div class="chat-message-item"><div style="color:#991b1b">⚠️ Не вдалося підключити повідомлення. Повторюємо з’єднання…</div></div>';
+          chatBox.innerHTML = '<div class="chat-message-item"><div style="color:#991b1b"><i class="ph ph-warning" aria-hidden="true"></i> Не вдалося підключити повідомлення. Повторюємо з’єднання…</div></div>';
         }
         setTimeout(() => {
           if (auth.currentUser && window.currentUserUid && !chatRealtimeUnsubscribe) attachChatRealtime();
@@ -4855,7 +5070,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
         let loaded = await withTimeout(loadLeaderboardViaSdk(), 3500);
         if (!loaded) loaded = await withTimeout(loadLeaderboardViaRest(), 7000);
         if (!loaded && !Object.keys(cached).length && box && /Завантажуємо таблицю активності/.test(box.textContent || '')) {
-          box.innerHTML = '<div class="leaderboard-item"><div class="student-info"><span>⚠️ Не вдалося прочитати рейтинг. Перевіряємо з’єднання з Firebase…</span></div></div>';
+          box.innerHTML = '<div class="leaderboard-item"><div class="student-info"><span><i class="ph ph-warning" aria-hidden="true"></i> Не вдалося прочитати рейтинг. Перевіряємо з’єднання з Firebase…</span></div></div>';
         }
       })();
     }
@@ -4890,15 +5105,13 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
 
       if (panel) panel.classList.toggle('boss-online', isTeacher || teacherOnline);
       if (title) {
-        title.textContent = (isTeacher || teacherOnline)
-          ? '👑 БОС НА САЙТІ'
-          : '🟢 Зараз на сайті';
+        title.innerHTML = (isTeacher || teacherOnline)
+          ? '<i class="ph ph-crown" aria-hidden="true"></i> БОС НА САЙТІ'
+          : '<i class="ph ph-record" style="color:#22c55e" aria-hidden="true"></i> Зараз на сайті';
       }
 
-      if (isTeacher) {
-        text.textContent = `😎 Учнів онлайн: ${users.length}`;
-      } else if (teacherOnline) {
-        text.textContent = `😎 Учнів онлайн: ${users.length}`;
+      if (isTeacher || teacherOnline) {
+        text.innerHTML = `<i class="ph ph-smiley" aria-hidden="true"></i> Учнів онлайн: ${users.length}`;
       } else {
         text.textContent = users.length
           ? `Учнів онлайн: ${users.length}`
@@ -4907,8 +5120,8 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
 
       if (!users.length) {
         names.innerHTML = teacherOnline && !isTeacher
-          ? '<span class="online-presence-empty">Ви зараз одні з учителем на сайті 🙂</span>'
-          : '<span class="online-presence-empty">Зайдіть у гру — хтось обов’язково приєднається! 🚀</span>';
+          ? '<span class="online-presence-empty"><i class="ph ph-smiley" aria-hidden="true"></i> Ви зараз одні з учителем на сайті</span>'
+          : '<span class="online-presence-empty">Зайдіть у гру — хтось обов’язково приєднається! <i class="ph ph-rocket-launch" aria-hidden="true"></i></span>';
         return;
       }
 
@@ -4985,7 +5198,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
         const leaderboard = document.getElementById('leaderboardList');
         if (text) text.textContent = 'Увійдіть через Google, щоб бачити, хто зараз онлайн.';
         if (names) names.innerHTML = '';
-        if (leaderboard) leaderboard.innerHTML = '<div class="leaderboard-item"><div class="student-info"><span>🔐 Увійдіть через Google, щоб побачити таблицю активності.</span></div></div>';
+        if (leaderboard) leaderboard.innerHTML = '<div class="leaderboard-item"><div class="student-info"><span><i class="ph ph-lock-key" aria-hidden="true"></i> Увійдіть через Google, щоб побачити таблицю активності.</span></div></div>';
       }
       if (user) {
         startPresence(user);
@@ -4996,7 +5209,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
         countryGameLockedUntil = 0;
         countryGameLockLoaded = true;
         if (authBox) {
-          authBox.innerHTML = '<button id="googleLoginBtn" type="button" class="user-login-btn google-signin-btn"><span class="google-mark" aria-hidden="true">G</span><span class="google-signin-copy"><strong>Увійти через Google</strong><small>Бали та прогрес збережуться</small></span><i class="fas fa-arrow-right google-signin-arrow" aria-hidden="true"></i></button>';
+          authBox.innerHTML = '<button id="googleLoginBtn" type="button" class="user-login-btn google-signin-btn"><span class="google-mark" aria-hidden="true">G</span><span class="google-signin-copy"><strong>Увійти через Google</strong><small>Бали та прогрес збережуться</small></span><i class="ph ph-arrow-right google-signin-arrow" aria-hidden="true"></i></button>';
           const btn = document.getElementById('googleLoginBtn');
           if (btn) btn.addEventListener('click', () => window.loginWithGoogle());
         }
@@ -5041,7 +5254,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
           <span class="home-user-name" style="font-weight:700;color:#1e293b;">${escapeHtml(user.displayName || 'Користувач')}</span>
           <span class="home-role-badge" style="padding:4px 8px;border-radius:999px;background:${window.currentUserRole === 'teacher' ? '#5b1f0e' : '#e7ddd5'};color:${window.currentUserRole === 'teacher' ? '#fff' : '#5b1f0e'};font-size:11px;font-weight:800;">${role}</span>
           <span id="currentUserScore" class="home-score-badge">0 балів</span>
-          <span id="currentUserCoins" class="portal-coin-badge">🪙 0</span>
+          <span id="currentUserCoins" class="portal-coin-badge"><i class="ph ph-coins" aria-hidden="true"></i> 0</span>
         </div><button class="user-login-btn" onclick="logoutGoogle()">Вийти</button>`;
       }
 
@@ -5119,8 +5332,8 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
           panel.style.display = 'none';
           return;
         }
-        nameEl.textContent = `🥇 ${winner.name || 'Учень'}`;
-        pointsEl.textContent = `${Number(winner.points) || 0} балів • ⭐ +2 до оцінки в журналі`;
+        nameEl.innerHTML = `<i class="ph ph-medal" aria-hidden="true"></i> ${winner.name || 'Учень'}`;
+        pointsEl.innerHTML = `${Number(winner.points) || 0} балів • <i class="ph ph-star" aria-hidden="true"></i> +2 до оцінки в журналі`;
         panel.style.display = 'block';
       }).catch(() => {
         panel.style.display = 'none';
@@ -5793,7 +6006,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
       const gameItem = countriesGameData[currentCountryGameIndex];
       const gameTextElem = document.getElementById('country-game-text');
       if (gameTextElem) {
-        gameTextElem.innerHTML = `🏳️ <strong>${gameItem.country}:</strong> ${gameItem.text}`;
+        gameTextElem.innerHTML = `<i class="ph ph-flag" aria-hidden="true"></i> <strong>${gameItem.country}:</strong> ${gameItem.text}`;
       }
       prepareCountryGameQuestion();
     }
@@ -5866,7 +6079,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
       const nowWall = Date.now();
       if (countryGameAnswered || nowWall < countryGameLockedUntil) return;
       if (!window.currentUserUid) {
-        showCountryGameNotice('🔐 Щоб грати та отримувати бали, спочатку увійдіть через Google.');
+        showCountryGameNotice('Щоб грати та отримувати бали, спочатку увійдіть через Google.');
         return;
       }
 
@@ -5880,7 +6093,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
 
       if (tooFast || tooMany || regular) {
         countryGameSuspicious++;
-        showCountryGameNotice(`⚠️ Підозріла відповідь не зарахована (${countryGameSuspicious}/3). Не натискайте автоматично — відповідайте самостійно.`, 'warning');
+        showCountryGameNotice(`<i class="ph ph-warning" aria-hidden="true"></i> Підозріла відповідь не зарахована (${countryGameSuspicious}/3). Не натискайте автоматично — відповідайте самостійно.`, 'warning');
         if (countryGameSuspicious >= 3) {
           countryGameSuspicious = 0;
           await lockTruthOrLieForUser(tooFast ? 'too_fast' : tooMany ? 'too_many_answers' : 'regular_intervals');
@@ -5902,12 +6115,12 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
       if (userAnswer === gameItem.isTrue) {
         resultElem.style.background = '#dcfce7';
         resultElem.style.color = '#15803d';
-        resultElem.innerHTML = '🎉 Правильно! Ви отримуєте +1 бал!';
+        resultElem.innerHTML = '<i class="ph ph-confetti" aria-hidden="true"></i> Правильно! Ви отримуєте +1 бал!';
         await addPoints(1);
       } else {
         resultElem.style.background = '#fee2e2';
         resultElem.style.color = '#b91c1c';
-        resultElem.innerHTML = '❌ Неправильно! Спробуйте наступне питання.';
+        resultElem.innerHTML = '<i class="ph ph-x-circle" aria-hidden="true"></i> Неправильно! Спробуйте наступне питання.';
       }
 
       if (countryGameNextTimer) clearTimeout(countryGameNextTimer);
@@ -5917,7 +6130,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
         currentCountryGameIndex = Math.floor(Math.random() * countriesGameData.length);
         const nextItem = countriesGameData[currentCountryGameIndex];
         const gameTextElem = document.getElementById('country-game-text');
-        if (gameTextElem) gameTextElem.innerHTML = `🏳️ <strong>${nextItem.country}:</strong> ${nextItem.text}`;
+        if (gameTextElem) gameTextElem.innerHTML = `<i class="ph ph-flag" aria-hidden="true"></i> <strong>${nextItem.country}:</strong> ${nextItem.text}`;
         resultElem.style.display = 'none';
         prepareCountryGameQuestion();
       }, 2200);
@@ -6936,7 +7149,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
       if (isCorrect) {
         mapScore++;
         if (status) {
-          status.textContent = '🎉 Правильно! +1 бал. Наступна країна завантажується…';
+          status.innerHTML = '<i class="ph ph-confetti" aria-hidden="true"></i> Правильно! +1 бал. Наступна країна завантажується…';
           status.style.background = '#dcfce7';
           status.style.color = '#15803d';
         }
@@ -6951,12 +7164,12 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
         }).catch(err => console.warn('Карта: фонова синхронізація:', err));
       } else {
         if (status) {
-          status.textContent = '❌ Не влучили. Наступна країна завантажується…';
+          status.innerHTML = '<i class="ph ph-x-circle" aria-hidden="true"></i> Не влучили. Наступна країна завантажується…';
           status.style.background = '#fee2e2';
           status.style.color = '#b91c1c';
         }
         L.marker([q.lat, q.lng]).addTo(worldMap)
-          .bindPopup(`📍 Правильне розташування: ${q.country}`)
+          .bindPopup(`<i class="ph ph-map-pin" aria-hidden="true"></i> Правильне розташування: ${q.country}`)
           .openPopup();
       }
 
@@ -8051,7 +8264,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
         // блокувати перехід до наступного питання.
         if (next) next.disabled = false;
         if (status) {
-          status.textContent = '🎉 Правильно! +1 бал. Натисніть «Наступне питання».';
+          status.innerHTML = '<i class="ph ph-confetti" aria-hidden="true"></i> Правильно! +1 бал. Натисніть «Наступне питання».';
           status.style.background = '#dcfce7';
           status.style.color = '#15803d';
         }
@@ -8067,7 +8280,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
         }).catch(error => console.error('Помилка збереження бала хронолога:', error));
       } else {
         if (status) {
-          status.textContent = `❌ Неправильно. Правильна відповідь: ${q.correct} рік.`;
+          status.innerHTML = `<i class="ph ph-x-circle" aria-hidden="true"></i> Неправильно. Правильна відповідь: ${q.correct} рік.`;
           status.style.background = '#fee2e2';
           status.style.color = '#b91c1c';
         }
@@ -8210,7 +8423,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
       const status = document.getElementById('flagsStatus');
       if (correct) {
         if (status) {
-          status.textContent = '🎉 Правильно! +1 бал. Наступний прапор…';
+          status.innerHTML = '<i class="ph ph-confetti" aria-hidden="true"></i> Правильно! +1 бал. Наступний прапор…';
           status.style.background = '#dcfce7';
           status.style.color = '#15803d';
         }
@@ -8225,7 +8438,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
           clickedButton.style.borderColor = '#fca5a5';
         }
         if (status) {
-          status.textContent = `❌ Неправильно. Правильна відповідь: ${flagsCurrent[1]}. Наступний прапор…`;
+          status.innerHTML = `<i class="ph ph-x-circle" aria-hidden="true"></i> Неправильно. Правильна відповідь: ${flagsCurrent[1]}. Наступний прапор…`;
           status.style.background = '#fee2e2';
           status.style.color = '#b91c1c';
         }
@@ -8261,7 +8474,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
 
     window.addEventListener('DOMContentLoaded', initPageData);
   </script>
-<button id="backToTop" type="button" aria-label="Повернутися вгору" title="Вгору">↑</button>
+<button id="backToTop" type="button" aria-label="Повернутися вгору" title="Вгору"><i class="ph ph-arrow-up" aria-hidden="true"></i></button>
 <script>
 (() => { const b=document.getElementById("backToTop"); if(!b)return; const toggle=()=>b.classList.toggle("visible",window.scrollY>500); window.addEventListener("scroll",toggle,{passive:true}); b.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"})); toggle(); })();
 </script>
@@ -8277,13 +8490,13 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
   const updateNetworkStatus=()=>{
     window.clearTimeout(hideTimer);
     if(!navigator.onLine){
-      wasOffline=true;banner.hidden=false;banner.classList.remove('online');icon.textContent='📡';
+      wasOffline=true;banner.hidden=false;banner.classList.remove('online');icon.innerHTML='<i class="ph ph-wifi-slash" aria-hidden="true"></i>';
       title.textContent='Немає з’єднання з інтернетом';
       message.textContent='Вхід, покупки та збереження результатів тимчасово недоступні. Перевірте з’єднання.';
       return;
     }
     if(wasOffline){
-      banner.hidden=false;banner.classList.add('online');icon.textContent='✅';
+      banner.hidden=false;banner.classList.add('online');icon.innerHTML='<i class="ph ph-check-circle" aria-hidden="true"></i>';
       title.textContent='Інтернет відновлено';message.textContent='Онлайн-функції та збереження знову доступні.';
       hideTimer=window.setTimeout(()=>{banner.hidden=true;banner.classList.remove('online')},3200);
     }else banner.hidden=true;
@@ -8330,5 +8543,7 @@ const escapeFixedBanksV15 = {"paleolithic":[["Який тип господарс
   });
 </script>
 <script type="module" src="duel-global.js?v=1"></script>
+  <script src="media-lazy.js?v=1"></script>
+  <script src="portal.js?v=1"></script>
 </body>
 </html>

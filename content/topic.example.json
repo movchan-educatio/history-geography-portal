@@ -1,0 +1,67 @@
+{
+  "id": "history-kyivan-rus-baptism",
+  "subject": "history",
+  "grade": [6, 7],
+  "title": "Київська Русь: хрещення",
+  "summary": "Як Володимир Великий запровадив християнство як державну релігію і що це змінило.",
+  "tags": ["Київська Русь", "Середньовіччя"],
+  "facts": [
+    {
+      "claim": "882",
+      "kind": "date",
+      "source": "https://uk.wikipedia.org/wiki/Київська_Русь",
+      "verified": true
+    },
+    {
+      "claim": "988",
+      "kind": "date",
+      "source": "https://uk.wikipedia.org/wiki/Хрещення_Русі",
+      "verified": true
+    },
+    {
+      "claim": "1240",
+      "kind": "date",
+      "source": "https://uk.wikipedia.org/wiki/Оборона_Києва_(1240)",
+      "verified": true
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Становлення держави",
+      "body": "Київ став головним містом Русі за князя Олега, який об'єднав північні й південні землі.",
+      "sources": ["https://uk.wikipedia.org/wiki/Київська_Русь"]
+    },
+    {
+      "heading": "Хрещення",
+      "body": "За Володимира Великого християнство стало державною релігією. Це зміцнило зв'язки з Візантією та вплинуло на письмо, освіту й архітектуру.",
+      "sources": ["https://uk.wikipedia.org/wiki/Хрещення_Русі"]
+    },
+    {
+      "heading": "Занепад Києва",
+      "body": "Удару по місту завдали монгольські війська під час навали на Русь.",
+      "sources": ["https://uk.wikipedia.org/wiki/Оборона_Києва_(1240)"]
+    }
+  ],
+  "visuals": [
+    {
+      "type": "timeline",
+      "items": [
+        { "year": 882, "label": "Київ стає центром Русі", "source": "https://uk.wikipedia.org/wiki/Київська_Русь" },
+        { "year": 988, "label": "Хрещення Русі", "source": "https://uk.wikipedia.org/wiki/Хрещення_Русі" },
+        { "year": 1240, "label": "Монгольська навала", "source": "https://uk.wikipedia.org/wiki/Оборона_Києва_(1240)" }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "У якому році відбулося хрещення Русі?",
+      "options": ["988", "882", "1240"],
+      "answer": 0,
+      "explanation": "Хрещення Русі сталося за князювання Володимира Великого.",
+      "source": "https://uk.wikipedia.org/wiki/Хрещення_Русі"
+    }
+  ],
+  "status": "verified",
+  "reviewedBy": "Сергій Мовчан",
+  "reviewedAt": "2026-12-07"
+}

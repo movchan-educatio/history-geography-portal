@@ -1,0 +1,4 @@
+# Generated text/debug artifacts
+content/raw/
+assets/official-tests/**/*.txt
+*.before-split.html
