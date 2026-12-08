@@ -3547,6 +3547,73 @@ body #authBox .portal-coin-badge{
 @media (prefers-reduced-motion: reduce){
   .duel-page .bot-orb,.duel-page .result-icon{animation:none!important}
 }
+
+/* ===== ЖИВІ ІНТЕРАКТИВИ ДЛЯ ДІТЕЙ ===== */
+@keyframes gamePop{0%{transform:scale(.96);opacity:.65}60%{transform:scale(1.02)}100%{transform:scale(1);opacity:1}}
+@keyframes gameShake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-3px)}40%,60%{transform:translateX(3px)}}
+@keyframes gameGlowPulse{0%,100%{box-shadow:0 0 0 0 rgba(34,81,255,.28)}50%{box-shadow:0 0 0 6px rgba(34,81,255,0)}}
+@keyframes heartBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.16)}24%{transform:scale(1)}}
+@keyframes resultBounceSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes nextShine{0%{background-position:-140% 0}100%{background-position:240% 0}}
+
+/* вибір відповіді */
+.quiz-option-btn{transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease!important}
+.quiz-option-btn:hover{transform:translateY(-1px)!important}
+.quiz-option-btn.selected{animation:gameGlowPulse 1.8s ease-in-out infinite!important;border-color:#2251ff!important}
+.quiz-option-btn:active{transform:scale(.99)!important}
+
+/* кнопка «далі» */
+.quiz-next-btn:not(:disabled){
+  background-image:linear-gradient(100deg,#2251ff 0 40%,#5b7bff 50%,#2251ff 60% 100%)!important;
+  background-size:220% 100%!important;
+  animation:nextShine 2.6s linear infinite!important;
+}
+.quiz-next-btn:hover:not(:disabled){transform:translateY(-1px)!important}
+
+/* результат тесту */
+.quiz-result-box{animation:gamePop .42s cubic-bezier(.2,.8,.2,1)!important}
+.quiz-result-box .quiz-title i.ph{display:inline-block!important;animation:resultBounceSoft 1.6s ease-in-out infinite!important}
+
+/* втеча з минулого */
+.escape-option{transition:transform .16s ease,background .16s ease,border-color .16s ease!important}
+.escape-option.correct{animation:gamePop .36s ease!important}
+.escape-option.wrong{animation:gameShake .45s ease!important}
+#escapeHearts{display:inline-flex!important;gap:3px!important;align-items:center!important}
+#escapeHearts i.ph{animation:heartBeat 2.4s ease-in-out infinite!important}
+#escapeHearts i.ph:nth-child(2){animation-delay:.16s!important}
+#escapeHearts i.ph:nth-child(3){animation-delay:.32s!important}
+.escape-route-dot{transition:transform .25s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease!important}
+.escape-route-step.active .escape-route-dot{animation:gameGlowPulse 1.8s ease-in-out infinite!important}
+
+/* правда чи брехня */
+[data-country-game-answer]{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease!important}
+[data-country-game-answer]:hover:not(:disabled){transform:translateY(-2px)!important;filter:brightness(1.05)!important}
+[data-country-game-answer]:active:not(:disabled){transform:translateY(0) scale(.98)!important}
+[data-country-game-answer] i.ph{transition:transform .16s ease!important}
+[data-country-game-answer]:hover i.ph{transform:scale(1.12)!important}
+#country-game-result{animation:gamePop .32s ease!important}
+
+/* прапори */
+.flags-option{transition:transform .16s ease,background .16s ease,border-color .16s ease!important}
+.flags-option:hover:not(:disabled){transform:translateY(-1px)!important}
+.flags-option:active:not(:disabled){transform:scale(.99)!important}
+
+/* офіційні тести */
+.official-option{transition:transform .16s ease,border-color .16s ease,background .16s ease!important}
+.official-option.is-correct{animation:gamePop .34s ease!important}
+.official-option.is-wrong{animation:gameShake .42s ease!important}
+.official-player-finish>i.ph{display:inline-block!important;animation:resultBounceSoft 1.8s ease-in-out infinite!important}
+
+/* дуель */
+.answer-btn.correct{animation:gamePop .34s ease!important}
+.answer-btn.wrong{animation:gameShake .42s ease!important}
+
+@media (prefers-reduced-motion: reduce){
+  .quiz-option-btn,.quiz-next-btn,.quiz-result-box,.quiz-result-box .quiz-title i.ph,
+  .escape-option,#escapeHearts i.ph,.escape-route-dot,.escape-route-step.active .escape-route-dot,
+  #country-game-result,.official-option,.official-player-finish>i.ph,.answer-btn{animation:none!important}
+  .quiz-option-btn:hover,.quiz-next-btn:hover,[data-country-game-answer]:hover,.flags-option:hover{transform:none!important}
+}
 body.nmt-page .official-pdf:hover{border-color:#2251ff!important;background:#f6f8ff!important}
 @media(max-width:620px){
   body.nmt-page .official-player{padding:16px!important}
