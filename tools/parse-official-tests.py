@@ -156,6 +156,16 @@ def attach_contexts(text: str, questions) -> None:
                     break
 
 
+# Answer-key PDFs use a broken font for option letters; these are the same
+# glyphs decoded earlier from readable words ("Будьте", "Галява", "В").
+KEY_LETTER_MAP = {"Ǯ": "А", "ǯ": "Б", "ǰ": "В", "Ǳ": "Г", "ǲ": "Д"}
+
+
+def parse_external_keys(text: str):
+    fixed = "".join(KEY_LETTER_MAP.get(ch, ch) for ch in text)
+    return parse_keys(fixed)
+
+
 def parse_keys(text: str):
     keys = {}
     for m in re.finditer(r"(?<![\d])(\d{1,2})\s*\*?\s*[\.\)]?\s*([АБВГД])", text):
@@ -230,9 +240,12 @@ def collect_images(pdf: Path, subject: str, year: int, session=None):
     return out
 
 
-def parse_pair(subject: str, year: int, test_pdf: Path, keys_pdf=None, session=None):
+def parse_pair(subject: str, year: int, test_pdf: Path, keys_pdf=None, session=None, ext_keys=None):
     questions = parse_questions(test_text(test_pdf))
     keys = parse_keys(pdf_text(keys_pdf)) if keys_pdf else {}
+    if ext_keys:
+        for n, letter in ext_keys.items():
+            keys.setdefault(n, letter)
     images = collect_images(test_pdf, subject, year, session)
     kept, skipped_image, skipped_incomplete, skipped_key, skipped_context, skipped_garbled = [], 0, 0, 0, 0, 0
     for q in questions:
@@ -315,7 +328,9 @@ def main() -> None:
             if not m:
                 continue
             subject, year, session = m.group(1), int(m.group(2)), int(m.group(3))
-            meta, stats = parse_pair(subject, year, pdf, session=session)
+            keys_file = nmt_dir / "keys" / f"{subject}-{year}-v{session}.pdf"
+            ext_keys = parse_external_keys(pdf_text(keys_file)) if keys_file.exists() else None
+            meta, stats = parse_pair(subject, year, pdf, session=session, ext_keys=ext_keys)
             if not meta["questions"]:
                 print(f"skip nmt {subject} {year} s{session}: nothing parsed {stats}")
                 continue

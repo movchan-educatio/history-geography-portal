@@ -3561,6 +3561,16 @@ body #authBox .portal-coin-badge{
   .duel-page .bot-orb,.duel-page .result-icon{animation:none!important}
 }
 
+/* Довжина тесту НМТ */
+.global-test-container .test-length-pick{
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  margin:0 0 18px!important;color:#475569!important;font-size:12px!important;font-weight:700!important;
+}
+.global-test-container .test-length-pick select{
+  padding:6px 10px!important;border:1px solid #cbd5e1!important;border-radius:9px!important;
+  background:#fff!important;color:#101114!important;font-size:12px!important;font-weight:700!important;
+}
+
 /* ===== ЖИВІ ІНТЕРАКТИВИ ДЛЯ ДІТЕЙ ===== */
 @keyframes gamePop{0%{transform:scale(.96);opacity:.65}60%{transform:scale(1.02)}100%{transform:scale(1);opacity:1}}
 @keyframes gameShake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-3px)}40%,60%{transform:translateX(3px)}}
