@@ -76,17 +76,30 @@ def normalize(text: str) -> str:
 def parse_questions(text: str):
     lines = normalize(text).splitlines()
     questions, current = [], None
+    in_stats, seen_corr = False, False
     for line in lines:
         qm = QUESTION_RE.match(line)
         if qm and 1 <= int(qm.group(1)) <= 120:
             if current:
                 questions.append(current)
             current = {"n": int(qm.group(1)), "text": qm.group(2).strip(), "options": [], "context": ""}
+            in_stats, seen_corr = False, False
             continue
         if current is None:
             continue
         stripped = line.strip()
         if not stripped or NOISE_RE.match(line):
+            continue
+        # UTSOYAO psychometric reports embed the answer key after each question
+        if re.match(r"^Відповіді учасників", line):
+            in_stats, seen_corr = True, False
+            continue
+        if in_stats:
+            if stripped.startswith("Кореляція") or stripped == "(Rit)":
+                seen_corr = True
+            elif seen_corr and len(stripped) == 1 and stripped in "АБВГД":
+                current["key"] = stripped
+                seen_corr = False
             continue
         om = OPTION_RE.match(line)
         single = re.match(r"^(\S)(?:\s+(.*))?$", stripped)
@@ -166,11 +179,11 @@ def parse_keys(text: str):
     return keys
 
 
-def collect_images(pdf: Path, subject: str, year: int):
+def collect_images(pdf: Path, subject: str, year: int, session=None):
     """Map question number -> saved image paths, using the vertical layout."""
     out = {}
     doc = pymupdf.open(pdf)
-    target = IMAGES / subject / str(year)
+    target = IMAGES / subject / (str(year) + (f"-s{session}" if session else ""))
     for page in doc:
         blocks = page.get_text("dict")["blocks"]
         anchors = []
@@ -217,10 +230,10 @@ def collect_images(pdf: Path, subject: str, year: int):
     return out
 
 
-def parse_pair(subject: str, year: int, test_pdf: Path, keys_pdf: Path):
+def parse_pair(subject: str, year: int, test_pdf: Path, keys_pdf=None, session=None):
     questions = parse_questions(test_text(test_pdf))
-    keys = parse_keys(pdf_text(keys_pdf))
-    images = collect_images(test_pdf, subject, year)
+    keys = parse_keys(pdf_text(keys_pdf)) if keys_pdf else {}
+    images = collect_images(test_pdf, subject, year, session)
     kept, skipped_image, skipped_incomplete, skipped_key, skipped_context, skipped_garbled = [], 0, 0, 0, 0, 0
     for q in questions:
         blob = q["text"] + " " + " ".join(o["text"] for o in q["options"])
@@ -248,7 +261,7 @@ def parse_pair(subject: str, year: int, test_pdf: Path, keys_pdf: Path):
         if len(set(option_texts)) != len(option_texts):
             skipped_incomplete += 1
             continue
-        answer = keys.get(q["n"])
+        answer = q.get("key") or keys.get(q["n"])
         if answer not in labels:
             skipped_key += 1
             continue
@@ -258,16 +271,19 @@ def parse_pair(subject: str, year: int, test_pdf: Path, keys_pdf: Path):
         if img_list:
             item["images"] = img_list
         kept.append(item)
+    suffix = f"-s{session}" if session else ""
     meta = {
-        "id": f"{subject}-{year}",
+        "id": f"{subject}-{year}{suffix}",
         "subject": subject,
         "year": year,
-        "title": f"{SUBJECTS[subject]} · ЗНО {year} (основна сесія)",
+        "label": f"{year} · {session}" if session else str(year),
+        "title": f"{SUBJECTS[subject]} · НМТ {year} (сесія {session})" if session else f"{SUBJECTS[subject]} · ЗНО {year} (основна сесія)",
         "pdf": test_pdf.relative_to(ROOT).as_posix(),
-        "keysPdf": keys_pdf.relative_to(ROOT).as_posix(),
         "sourceUrl": SOURCE_PAGE[subject].format(year=year),
         "questions": kept,
     }
+    if keys_pdf:
+        meta["keysPdf"] = keys_pdf.relative_to(ROOT).as_posix()
     stats = {"kept": len(kept), "image": skipped_image, "incomplete": skipped_incomplete, "noKey": skipped_key, "context": skipped_context, "garbled": skipped_garbled, "parsed": len(questions), "keys": len(keys), "withImages": sum(1 for q in kept if q.get("images"))}
     return meta, stats
 
@@ -290,6 +306,23 @@ def main() -> None:
                 continue
             tests[meta["id"]] = meta
             print(f"{subject} {year}: kept {stats['kept']} (with images {stats['withImages']}) | image {stats['image']} | incomplete {stats['incomplete']} | no key {stats['noKey']} | context {stats['context']} | garbled {stats['garbled']}")
+
+    # NMT 2022+ from the regional UTSOYAO archive: keys are inside the PDF.
+    nmt_dir = ASSETS / "nmt"
+    if nmt_dir.exists():
+        for pdf in sorted(nmt_dir.glob("*.pdf")):
+            m = re.match(r"^(history|geography)-(\d{4})-session(\d)$", pdf.stem)
+            if not m:
+                continue
+            subject, year, session = m.group(1), int(m.group(2)), int(m.group(3))
+            meta, stats = parse_pair(subject, year, pdf, session=session)
+            if not meta["questions"]:
+                print(f"skip nmt {subject} {year} s{session}: nothing parsed {stats}")
+                continue
+            meta["sourceUrl"] = "https://lv.testportal.gov.ua/?page_id=229"
+            tests[meta["id"]] = meta
+            print(f"nmt {subject} {year} s{session}: kept {stats['kept']} (with images {stats['withImages']}) | no key {stats['noKey']} | incomplete {stats['incomplete']}")
+
     bank["tests"] = sorted(tests.values(), key=lambda t: (t["subject"], -t["year"]))
     BANK.write_text(json.dumps(bank, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     total = sum(len(t["questions"]) for t in bank["tests"])

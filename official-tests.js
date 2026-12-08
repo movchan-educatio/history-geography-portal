@@ -38,7 +38,7 @@
       const years = tests.filter((t) => t.subject === subject).sort((a, b) => b.year - a.year);
       return `<div class="official-pick-row">
         <b>${esc(SUBJECT_NAMES[subject] || subject)}</b>
-        ${years.map((t) => `<button type="button" data-test="${esc(t.id)}" class="${state.test && state.test.id === t.id ? 'is-active' : ''}">${esc(t.year)}</button>`).join('')}
+        ${years.map((t) => `<button type="button" data-test="${esc(t.id)}" class="${state.test && state.test.id === t.id ? 'is-active' : ''}">${esc(t.label || t.year)}</button>`).join('')}
       </div>`;
     }).join('');
     pickEl.onclick = (event) => {
