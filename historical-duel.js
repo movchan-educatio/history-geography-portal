@@ -1,6 +1,7 @@
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 import { getDatabase, ref, get, set, update, onValue, push, runTransaction, onDisconnect, serverTimestamp, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+import { EXTRA_BASE_QUESTIONS } from "./duel-question-bank.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAF2acxaXKOH4e4RoAUQcqMgX4s65xttSw",
@@ -87,6 +88,17 @@ const BASE_QUESTIONS = [
  {id:"w30",c:"Всесвітня історія",q:"Яка революція наприкінці XVIII століття привела до утворення незалежних Сполучених Штатів Америки?",a:["Американська революція","Липнева революція","Славна революція","Весна народів"],r:0}
 ];
 
+// Питання, згенеровані з власних банків історії, географії та тестів НМТ.
+const ALL_BASE_QUESTIONS = BASE_QUESTIONS.concat(EXTRA_BASE_QUESTIONS);
+
+const GEO_OPENERS = [
+  q=>q, q=>`Оберіть правильну відповідь. ${q}`, q=>`Перевірте знання з географії: ${q}`,
+  q=>`Який варіант є правильним? ${q}`, q=>`Дайте точну відповідь: ${q}`,
+  q=>`Визначте правильну відповідь. ${q}`, q=>`Завдання для дуелі: ${q}`,
+  q=>`Укажіть правильний варіант. ${q}`, q=>`Пригадайте матеріал з географії. ${q}`,
+  q=>`Питання раунду: ${q}`
+];
+
 // Великий стабільний банк: 500 завдань з історії України та 500 зі всесвітньої.
 const QUESTION_OPENERS = [
   q=>q, q=>`Оберіть правильну відповідь. ${q}`, q=>`Перевірте історичні знання: ${q}`,
@@ -103,15 +115,19 @@ function rotateAnswers(question, shift){
   const amount=shift%pairs.length, rotated=pairs.slice(amount).concat(pairs.slice(0,amount));
   return {a:rotated.map(item=>item.text),r:rotated.findIndex(item=>item.correct)};
 }
-function buildQuestionBank(category,prefix){
-  const base=BASE_QUESTIONS.filter(item=>item.c===category), result=[];
+function buildQuestionBank(category,prefix,openers=QUESTION_OPENERS){
+  const base=ALL_BASE_QUESTIONS.filter(item=>item.c===category), result=[];
   for(let i=0;i<500;i++){
     const source=base[i%base.length], variant=Math.floor(i/base.length), answers=rotateAnswers(source,i+variant);
-    result.push({id:`${prefix}${String(i+1).padStart(3,'0')}`,c:category,q:QUESTION_OPENERS[variant%QUESTION_OPENERS.length](source.q),a:answers.a,r:answers.r});
+    result.push({id:`${prefix}${String(i+1).padStart(3,'0')}`,c:category,q:openers[variant%openers.length](source.q),a:answers.a,r:answers.r});
   }
   return result;
 }
-const QUESTIONS=[...buildQuestionBank('Історія України','ua'),...buildQuestionBank('Всесвітня історія','wh')];
+const QUESTIONS=[
+  ...buildQuestionBank('Історія України','ua'),
+  ...buildQuestionBank('Всесвітня історія','wh'),
+  ...buildQuestionBank('Географія','ge',GEO_OPENERS)
+];
 const QMAP = Object.fromEntries(QUESTIONS.map(q => [q.id,q]));
 
 let currentUser = null, myProfile = {}, users = {}, presence = {};

@@ -3478,6 +3478,75 @@ body #authBox .portal-coin-badge{
 .video-lazy small{position:relative!important;z-index:1!important;color:#b9c6dd!important;font-size:10.5px!important}
 .video-lazy:hover i.ph{transform:scale(1.06)!important}
 .video-lazy:focus-visible{outline:3px solid #fadc19!important;outline-offset:3px!important}
+
+/* ===== ІСТОРИЧНА ДУЕЛЬ: ВІЗУАЛЬНЕ ПОКРАЩЕННЯ ===== */
+.duel-page .duel-hero{
+  position:relative!important;overflow:hidden!important;
+  border-color:#2f6389!important;border-radius:24px!important;
+  border-bottom:3px solid #fadc19!important;
+  background:
+    radial-gradient(circle at 88% 18%,rgba(250,220,25,.18),transparent 30%),
+    radial-gradient(circle at 10% 90%,rgba(56,189,248,.16),transparent 32%),
+    linear-gradient(135deg,#0b2944,#071b2c)!important;
+}
+.duel-page .duel-hero::after{
+  content:""!important;position:absolute!important;inset:0!important;pointer-events:none!important;
+  background-image:url("botanical-relief.svg")!important;background-size:520px 520px!important;
+  opacity:.5!important;mix-blend-mode:screen!important;
+}
+.duel-page .duel-hero>*{position:relative!important;z-index:1!important}
+.duel-page .hero-stats div{background:rgba(7,26,44,.72)!important;border-color:#2f6389!important;border-radius:14px!important}
+.duel-page .hero-stats strong{color:#fadc19!important}
+.duel-page .hero-stats span{color:#cfe0ee!important}
+
+.duel-page .panel{border-color:#2a5878!important;border-radius:20px!important;box-shadow:0 22px 48px -34px rgba(0,0,0,.85)!important}
+.duel-page .player-row,.duel-page .rank-row{background:#0c2d46!important;border-color:#2a5878!important;border-radius:14px!important}
+.duel-page .player-row:hover{transform:translateY(-2px)!important;border-color:#3d8ab5!important}
+.duel-page .rank-rating{color:#fadc19!important}
+
+.duel-page .bot-orb{
+  border-color:#fadc19!important;color:#fadc19!important;
+  background:radial-gradient(circle,#173d57 0 44%,#081d2d 45% 100%)!important;
+  box-shadow:0 0 0 10px rgba(250,220,25,.08),0 18px 40px rgba(0,0,0,.3)!important;
+}
+.duel-page .primary-btn,.duel-page .battle-btn{
+  background:linear-gradient(135deg,#fadc19,#f2b02c)!important;color:#101114!important;border-color:#f2b02c!important;
+  box-shadow:0 12px 26px -16px rgba(250,220,25,.7)!important;
+}
+.duel-page .primary-btn i.ph,.duel-page .battle-btn i.ph{color:#101114!important}
+.duel-page .secondary-btn{background:#0c2d46!important;border-color:#2f6389!important;color:#e6f2ff!important}
+
+.duel-page .arena{
+  border-radius:26px!important;border-color:#2f6389!important;
+  background:
+    radial-gradient(circle at 50% 8%,rgba(56,189,248,.18),transparent 36%),
+    linear-gradient(180deg,#123a56,#0b2a42 58%,#071c2c)!important;
+}
+.duel-page .versus strong{color:#fadc19!important;text-shadow:0 0 24px rgba(250,220,25,.45)!important}
+.duel-page .versus span{color:#cfe0ee!important}
+.duel-page .hp-track{background:#08202f!important;border:1px solid #2a5878!important;border-radius:999px!important}
+.duel-page .hp-fill{background:linear-gradient(90deg,#16a34a,#fadc19)!important}
+.duel-page .hp-fill.low{background:linear-gradient(90deg,#b91c1c,#f97316)!important}
+.duel-page .fighter-meta span,.duel-page .fighter-score{color:#cfe0ee!important}
+
+.duel-page .question-panel{background:#fffdf7!important;border-color:#e7e9f2!important;border-radius:20px!important}
+.duel-page .question-panel h2{color:#101114!important}
+.duel-page .question-top{color:#5f677b!important}
+.duel-page #questionCategory{color:#2251ff!important;font-weight:800!important}
+.duel-page #answerState{color:#5f677b!important;font-weight:700!important}
+.duel-page .answer-btn{
+  background:#fff!important;border-color:#dfe5f5!important;color:#101114!important;border-radius:12px!important;
+  font-weight:700!important;
+}
+.duel-page .answer-btn:hover:not(:disabled){background:#eef1ff!important;border-color:#2251ff!important;color:#101114!important}
+.duel-page .answer-btn.correct{background:#e8f6ee!important;border-color:#08753f!important;color:#065f34!important}
+.duel-page .answer-btn.wrong{background:#fdecec!important;border-color:#b42318!important;color:#8f1d14!important}
+.duel-page .question-progress{background:#eef1f8!important;border-radius:999px!important;overflow:hidden!important}
+.duel-page .question-progress>div{background:#2251ff!important;border-radius:999px!important}
+
+@media (prefers-reduced-motion: reduce){
+  .duel-page .bot-orb,.duel-page .result-icon{animation:none!important}
+}
 body.nmt-page .official-pdf:hover{border-color:#2251ff!important;background:#f6f8ff!important}
 @media(max-width:620px){
   body.nmt-page .official-player{padding:16px!important}
