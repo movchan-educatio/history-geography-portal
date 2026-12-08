@@ -105,18 +105,18 @@
       </div>
       <div class="nmt-score-ring">
         <div>
-          <span>200</span>
-          <small>з 200 балів</small>
+          <span id="nmtRingValue">0</span>
+          <small id="nmtRingCaption">з 200 балів</small>
         </div>
       </div>
       <div class="nmt-score-rows">
         <div>
-          <div><span>Історія України</span><b>100%</b></div>
-          <div class="bar"><i style="width:100%"></i></div>
+          <div><span>Історія України</span><b id="nmtHistoryPoints">0 балів</b></div>
+          <div class="bar"><i id="nmtHistoryBar" style="width:0%"></i></div>
         </div>
         <div>
-          <div><span>Географія</span><b>100%</b></div>
-          <div class="bar"><i style="width:100%"></i></div>
+          <div><span>Географія</span><b id="nmtGeographyPoints">0 балів</b></div>
+          <div class="bar"><i id="nmtGeographyBar" style="width:0%"></i></div>
         </div>
       </div>
       <p class="nmt-score-note">241 картка довідника, 15+15 дат, понять і постатей — усе для впевненого результату.</p>
@@ -125,6 +125,17 @@
 
   <!-- Основний контент -->
   <main class="main-container">
+
+    <!-- ОФІЦІЙНИЙ ТЕСТ-ПЛЕЄР -->
+    <section class="official-player" id="officialTestApp" aria-labelledby="officialPlayerTitle">
+      <div class="official-player-head">
+        <h3 id="officialPlayerTitle"><i class="ph ph-pencil-simple" aria-hidden="true"></i> Пройти офіційний тест онлайн</h3>
+        <p>Оберіть предмет і рік. Завдання взяті з офіційних тестів УЦОЯО, відповіді звірені з офіційними ключами.</p>
+      </div>
+      <div class="official-player-pick" id="officialTestPick"></div>
+      <div class="official-player-body" id="officialTestBody"><p class="official-player-empty">Завантаження…</p></div>
+    </section>
+    <script src="official-tests.js?v=1"></script>
 
     <!-- ОФІЦІЙНІ ТЕСТИ НМТ -->
     <section class="official-nmt-section" aria-labelledby="officialNmtTitle">
@@ -177,16 +188,6 @@
       <p class="official-nmt-note">Завдання належать УЦОЯО і відкриваються на офіційних сайтах. Використання матеріалів УЦОЯО передбачає посилання на УЦОЯО.</p>
     </section>
 
-    <!-- ОФІЦІЙНИЙ ТЕСТ-ПЛЕЄР -->
-    <section class="official-player" id="officialTestApp" aria-labelledby="officialPlayerTitle">
-      <div class="official-player-head">
-        <h3 id="officialPlayerTitle"><i class="ph ph-pencil-simple" aria-hidden="true"></i> Пройти офіційний тест онлайн</h3>
-        <p>Оберіть предмет і рік. Завдання взяті з офіційних тестів УЦОЯО, відповіді звірені з офіційними ключами.</p>
-      </div>
-      <div class="official-player-pick" id="officialTestPick"></div>
-      <div class="official-player-body" id="officialTestBody"><p class="official-player-empty">Завантаження…</p></div>
-    </section>
-    <script src="official-tests.js?v=1"></script>
 
     <!-- ================= БЛОК 3: ІНТЕРАКТИВНИЙ ТЕСТ З ІСТОРІЇ (30 ЗАПИТАНЬ) ================= -->
 
@@ -232,6 +233,7 @@
 </script>
 <script type="module" src="duel-global.js?v=1"></script>
   <script src="media-lazy.js?v=1"></script>
+  <script src="score-card.js?v=1"></script>
   <script src="portal.js?v=1"></script>
 </body>
 </html>

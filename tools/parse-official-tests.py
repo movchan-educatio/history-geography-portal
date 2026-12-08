@@ -1,30 +1,28 @@
 """Parse official UTSOYAO test booklets + answer keys into the JSON bank used by
 official-tests.js.
 
+Keeps single-choice questions (4-5 options) and, when possible, the document
+excerpt and the image that belong to each question.
+
 Usage:
     python tools/parse-official-tests.py
 
-Expects files in assets/official-tests/<subject>/<year>-test.pdf and
-<year>-keys.pdf, writes/updates content/official-tests-bank.json.
-
-The parser keeps only single-choice questions (5 options А-Д) that do not rely
-on images, and verifies every answer against the official keys.
+Expects assets/official-tests/<subject>/<year>-test.pdf and <year>-keys.pdf,
+writes/updates content/official-tests-bank.json and saves question images under
+assets/official-tests/images/<subject>/<year>/.
 """
 import json
 import re
-import sys
 from pathlib import Path
 
-import fitz
+import pymupdf
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets" / "official-tests"
+IMAGES = ASSETS / "images"
 BANK = ROOT / "content" / "official-tests-bank.json"
 
-SUBJECTS = {
-    "history": "Історія України",
-    "geography": "Географія",
-}
+SUBJECTS = {"history": "Історія України", "geography": "Географія"}
 SOURCE_PAGE = {
     "history": "https://testportal.gov.ua/istoriya-ukrayiny-{year}",
     "geography": "https://testportal.gov.ua/geografiya-{year}",
@@ -32,40 +30,45 @@ SOURCE_PAGE = {
 
 OPTION_LETTERS = "АБВГД"
 OPTION_RE = re.compile(r"^\s*([АБВГДA-E])[\s\)\.:\-]+(.*)$")
-OPTION_LINE_RE = re.compile(r"^\s*([АБВГДA-E])\s*$")
-NOISE_RE = re.compile(
-    r"^(\s*=+\s*PAGE|Завдання\s|Пам.ятайте|Частина\s|Будьте|Не погіршуйте|Результат|"
-    r"Історія України ХХ|Бланк|Номер|Відповідь|Увага|Не робіть)",
-    re.IGNORECASE,
-)
 QUESTION_RE = re.compile(r"^\s*(\d{1,2})\s*[\.\)]\s*(.*)$")
-IMAGE_RE = re.compile(
-    r"рисун|малюн|картосхем|карт[аіуе]|зображен|фрагмент|схем[аі]|фото|портрет|репродукц|ілюстрац|плакат",
+IMAGE_REF_RE = re.compile(
+    r"на (картосхемі|карті|рисунку|фото|зображенні|схемі|плакаті)|зображен|фото|рисун|картосхем|плакат",
     re.IGNORECASE,
 )
 CONTEXT_RE = re.compile(
     r"цитован|наведен|згадан|цього (документа|тексту|уривка)|поданого (тексту|документа)|у документі",
     re.IGNORECASE,
 )
+GARBAGE_RE = re.compile(r"[\u0180-\u024F\u0250-\u02AF]")  # broken-font glyphs (Latin Extended-B / IPA)
+NOISE_RE = re.compile(
+    r"^(\s*=+\s*PAGE|Завдання\s|Пам.ятайте|Частина\s|Будьте|Не погіршуйте|Результат|"
+    r"Історія України ХХ|Бланк|Номер|Відповідь|Увага|Не робіть|©|УЦОЯО)",
+    re.IGNORECASE,
+)
 
 
 def pdf_text(path: Path) -> str:
-    doc = fitz.open(path)
+    doc = pymupdf.open(path)
     return "\n".join(page.get_text("text") for page in doc)
 
 
 def test_text(path: Path) -> str:
-    """Prefer the decoded text layer produced by tools/decode-official-tests.py."""
+    """Prefer a decoded text layer, but only when the font map is trustworthy."""
     decoded = path.with_name(path.stem + "-decoded.txt")
-    if decoded.exists():
-        return decoded.read_text(encoding="utf-8")
+    key = f"{path.parent.name}-{path.stem.split('-')[0]}"
+    map_file = ROOT / "content" / "raw" / f"font-map-{key}.json"
+    if decoded.exists() and map_file.exists():
+        try:
+            if len(json.loads(map_file.read_text(encoding="utf-8"))["mapping"]) >= 40:
+                return decoded.read_text(encoding="utf-8")
+        except (ValueError, KeyError):
+            pass
     return pdf_text(path)
 
 
 def normalize(text: str) -> str:
     text = text.replace("\u00ad", "").replace("\ufeff", "")
     text = re.sub(r"[ \t]+", " ", text)
-    # put each option marker on its own line
     text = re.sub(r"(?<![\n])\s([АБВГДA-E])[\s\)\.:\-]\s+", r"\n\1) ", text)
     return text
 
@@ -75,21 +78,17 @@ def parse_questions(text: str):
     questions, current = [], None
     for line in lines:
         qm = QUESTION_RE.match(line)
-        if qm:
-            n = int(qm.group(1))
-            if 1 <= n <= 120:
-                if current:
-                    questions.append(current)
-                current = {"n": n, "text": qm.group(2).strip(), "options": []}
-                continue
+        if qm and 1 <= int(qm.group(1)) <= 120:
+            if current:
+                questions.append(current)
+            current = {"n": int(qm.group(1)), "text": qm.group(2).strip(), "options": [], "context": ""}
+            continue
         if current is None:
             continue
         stripped = line.strip()
         if not stripped or NOISE_RE.match(line):
             continue
         om = OPTION_RE.match(line)
-        # any single letter-like symbol can be an option marker in the decoded
-        # layer (the font mapping may not resolve the label glyph itself)
         single = re.match(r"^(\S)(?:\s+(.*))?$", stripped)
         if om and len(current["options"]) < 6:
             current["options"].append({"label": om.group(1), "text": om.group(2).strip()})
@@ -102,26 +101,56 @@ def parse_questions(text: str):
             current["text"] += " " + stripped
     if current:
         questions.append(current)
-    # keep the first complete run of each number
+
     out, seen = [], set()
     for q in questions:
         if q["n"] in seen:
             continue
         seen.add(q["n"])
         out.append(q)
+    attach_contexts(text, out)
     return out
+
+
+def clean_context(raw: str) -> str:
+    raw = re.sub(r"=+\s*PAGE\s*\d+\s*=+", " ", raw)
+    raw = re.sub(r"©\s*Український центр[^\n]*", " ", raw)
+    raw = re.sub(r"\s+", " ", raw)
+    return raw.strip()
+
+
+def attach_contexts(text: str, questions) -> None:
+    """Find 'Прочитайте ... завдання N-M' excerpts and attach them to N..M."""
+    by_n = {q["n"]: q for q in questions}
+    pattern = re.compile(
+        r"(?:Прочитайте|Проаналізуйте|Розгляньте|Опрацюйте)[^«]{0,220}?завдання\s+(\d+)\s*[–-]\s*(\d+)[^«]{0,140}«(.{40,}?)»",
+        re.S,
+    )
+    for match in pattern.finditer(text):
+        start, end = int(match.group(1)), int(match.group(2))
+        context = clean_context(match.group(0))
+        for n in range(start, end + 1):
+            q = by_n.get(n)
+            if q and not q.get("context"):
+                q["context"] = context
+    # the excerpt sometimes leaks into the last option of the previous question
+    for q in questions:
+        for option in q["options"]:
+            for marker in ("Прочитайте", "Проаналізуйте", "Розгляньте", "Опрацюйте"):
+                at = option["text"].find(marker)
+                if at >= 0:
+                    option["text"] = option["text"][:at].strip()
+                    break
 
 
 def parse_keys(text: str):
     keys = {}
-    # form 1: pairs "1. А" / "1 А"
     for m in re.finditer(r"(?<![\d])(\d{1,2})\s*\*?\s*[\.\)]?\s*([АБВГД])", text):
         n, letter = int(m.group(1)), m.group(2)
         if 1 <= n <= 120 and n not in keys:
             keys[n] = letter
     if len(keys) >= 10:
         return keys
-    # form 2: a row of numbers followed by a row of letters
     lines = [re.sub(r"\s+", " ", l).strip() for l in text.splitlines()]
     numbers, letters = [], []
     for line in lines:
@@ -137,16 +166,77 @@ def parse_keys(text: str):
     return keys
 
 
+def collect_images(pdf: Path, subject: str, year: int):
+    """Map question number -> saved image paths, using the vertical layout."""
+    out = {}
+    doc = pymupdf.open(pdf)
+    target = IMAGES / subject / str(year)
+    for page in doc:
+        blocks = page.get_text("dict")["blocks"]
+        anchors = []
+        images = []
+        for block in blocks:
+            bbox = block.get("bbox") or (0, 0, 0, 0)
+            if block.get("type") == 0:
+                first = ""
+                for line in block.get("lines", []):
+                    for span in line.get("spans", []):
+                        first += span.get("text", "")
+                    if first.strip():
+                        break
+                m = QUESTION_RE.match(first)
+                if m and 1 <= int(m.group(1)) <= 120:
+                    anchors.append((bbox[1], int(m.group(1))))
+            elif block.get("type") == 1:
+                data = block.get("image")
+                if not data:
+                    continue
+                w, h = bbox[2] - bbox[0], bbox[3] - bbox[1]
+                if w < 55 or h < 40:
+                    continue
+                images.append((bbox, block.get("ext", "png"), data))
+        anchors.sort()
+        if not anchors:
+            continue
+        for bbox, ext, data in images:
+            cy = (bbox[1] + bbox[3]) / 2
+            owner = None
+            for y, n in anchors:
+                if y <= cy + 8:
+                    owner = n
+                else:
+                    break
+            if owner is None:
+                continue
+            target.mkdir(parents=True, exist_ok=True)
+            ext = "jpg" if ext == "jpeg" else ext
+            index = len(out.get(owner, []))
+            file = target / f"{owner}-{index + 1}.{ext}"
+            file.write_bytes(data)
+            out.setdefault(owner, []).append(file.relative_to(ROOT).as_posix())
+    return out
+
+
 def parse_pair(subject: str, year: int, test_pdf: Path, keys_pdf: Path):
     questions = parse_questions(test_text(test_pdf))
     keys = parse_keys(pdf_text(keys_pdf))
-    kept, skipped_image, skipped_incomplete, skipped_key, skipped_context = [], 0, 0, 0, 0
+    images = collect_images(test_pdf, subject, year)
+    kept, skipped_image, skipped_incomplete, skipped_key, skipped_context, skipped_garbled = [], 0, 0, 0, 0, 0
     for q in questions:
         blob = q["text"] + " " + " ".join(o["text"] for o in q["options"])
-        if IMAGE_RE.search(blob):
+        if GARBAGE_RE.search(blob):
+            skipped_garbled += 1
+            continue
+        if any(len(re.findall(r"[А-Яа-яІіЇїЄєҐґ]", o["text"])) < 2 for o in q["options"]):
+            skipped_incomplete += 1
+            continue
+        img_list = images.get(q["n"], [])
+        if not img_list and IMAGE_REF_RE.search(blob) and q["n"] > 1:
+            img_list = images.get(q["n"] - 1, [])[:1]  # shared map/illustration above the group
+        if IMAGE_REF_RE.search(blob) and not img_list:
             skipped_image += 1
             continue
-        if CONTEXT_RE.search(q["text"]) and len(q["text"]) < 240:
+        if CONTEXT_RE.search(q["text"]) and not q["context"]:
             skipped_context += 1
             continue
         labels = [o["label"] for o in q["options"]]
@@ -162,12 +252,12 @@ def parse_pair(subject: str, year: int, test_pdf: Path, keys_pdf: Path):
         if answer not in labels:
             skipped_key += 1
             continue
-        kept.append({
-            "n": q["n"],
-            "text": q["text"].strip(),
-            "options": q["options"],
-            "answer": answer,
-        })
+        item = {"n": q["n"], "text": q["text"].strip(), "options": q["options"], "answer": answer}
+        if q["context"]:
+            item["context"] = q["context"]
+        if img_list:
+            item["images"] = img_list
+        kept.append(item)
     meta = {
         "id": f"{subject}-{year}",
         "subject": subject,
@@ -178,25 +268,13 @@ def parse_pair(subject: str, year: int, test_pdf: Path, keys_pdf: Path):
         "sourceUrl": SOURCE_PAGE[subject].format(year=year),
         "questions": kept,
     }
-    stats = {
-        "kept": len(kept),
-        "image": skipped_image,
-        "incomplete": skipped_incomplete,
-        "noKey": skipped_key,
-        "context": skipped_context,
-        "parsed": len(questions),
-        "keys": len(keys),
-    }
+    stats = {"kept": len(kept), "image": skipped_image, "incomplete": skipped_incomplete, "noKey": skipped_key, "context": skipped_context, "garbled": skipped_garbled, "parsed": len(questions), "keys": len(keys), "withImages": sum(1 for q in kept if q.get("images"))}
     return meta, stats
 
 
 def main() -> None:
-    if not ASSETS.exists():
-        print("no assets/official-tests directory")
-        raise SystemExit(1)
     bank = json.loads(BANK.read_text(encoding="utf-8")) if BANK.exists() else {"meta": {}, "tests": []}
     tests = {t["id"]: t for t in bank.get("tests", [])}
-    found = 0
     for subject in SUBJECTS:
         folder = ASSETS / subject
         if not folder.exists():
@@ -205,18 +283,17 @@ def main() -> None:
             year = int(test_pdf.name.split("-")[0])
             keys_pdf = folder / f"{year}-keys.pdf"
             if not keys_pdf.exists():
-                print(f"skip {subject} {year}: no keys")
                 continue
             meta, stats = parse_pair(subject, year, test_pdf, keys_pdf)
             if not meta["questions"]:
                 print(f"skip {subject} {year}: nothing parsed {stats}")
                 continue
             tests[meta["id"]] = meta
-            found += 1
-            print(f"{subject} {year}: kept {stats['kept']} | image {stats['image']} | incomplete {stats['incomplete']} | no key {stats['noKey']} | keys {stats['keys']}")
+            print(f"{subject} {year}: kept {stats['kept']} (with images {stats['withImages']}) | image {stats['image']} | incomplete {stats['incomplete']} | no key {stats['noKey']} | context {stats['context']} | garbled {stats['garbled']}")
     bank["tests"] = sorted(tests.values(), key=lambda t: (t["subject"], -t["year"]))
     BANK.write_text(json.dumps(bank, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"saved {len(bank['tests'])} tests to {BANK} (parsed now: {found})")
+    total = sum(len(t["questions"]) for t in bank["tests"])
+    print(f"saved {len(bank['tests'])} tests / {total} questions to {BANK}")
 
 
 if __name__ == "__main__":

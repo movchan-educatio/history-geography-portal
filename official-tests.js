@@ -81,13 +81,20 @@
       </button>`;
     }).join('');
 
+    const context = question.context ? `<blockquote class="official-context">${esc(question.context)}</blockquote>` : '';
+    const images = (question.images || [])
+      .map((src) => `<img class="official-question-image" src="${esc(src)}" alt="Ілюстрація до завдання" loading="lazy" decoding="async">`)
+      .join('');
+
     bodyEl.innerHTML = `
       <div class="official-player-top">
         <span class="official-player-count">Питання ${state.index + 1} з ${total}</span>
         <span class="official-player-score">Правильно: ${state.correct}</span>
       </div>
       <div class="official-player-progress"><i style="width:${progress}%"></i></div>
+      ${context}
       <div class="official-question">${esc(question.text)}</div>
+      ${images}
       <div class="official-options">${options}</div>
       <div class="official-player-feedback" id="officialFeedback" hidden></div>
       <div class="official-player-actions">
@@ -149,6 +156,13 @@
       }
     } else if (state.correct === 0) {
       syncNote = 'Балів за цю спробу немає.';
+    }
+    if (state.correct > 0) {
+      const mirrorKey = state.test.subject === 'history' ? 'total_history_points' : 'total_geography_points';
+      try {
+        localStorage.setItem(mirrorKey, String((Number(localStorage.getItem(mirrorKey)) || 0) + state.correct));
+      } catch (error) {}
+      window.dispatchEvent(new CustomEvent('portalScoreChanged'));
     }
 
     bodyEl.innerHTML = `

@@ -105,18 +105,18 @@
       </div>
       <div class="nmt-score-ring">
         <div>
-          <span>200</span>
-          <small>з 200 балів</small>
+          <span id="nmtRingValue">0</span>
+          <small id="nmtRingCaption">з 200 балів</small>
         </div>
       </div>
       <div class="nmt-score-rows">
         <div>
-          <div><span>Історія України</span><b>100%</b></div>
-          <div class="bar"><i style="width:100%"></i></div>
+          <div><span>Історія України</span><b id="nmtHistoryPoints">0 балів</b></div>
+          <div class="bar"><i id="nmtHistoryBar" style="width:0%"></i></div>
         </div>
         <div>
-          <div><span>Географія</span><b>100%</b></div>
-          <div class="bar"><i style="width:100%"></i></div>
+          <div><span>Географія</span><b id="nmtGeographyPoints">0 балів</b></div>
+          <div class="bar"><i id="nmtGeographyBar" style="width:0%"></i></div>
         </div>
       </div>
       <p class="nmt-score-note">241 картка довідника, 15+15 дат, понять і постатей — усе для впевненого результату.</p>
@@ -2225,6 +2225,7 @@
 </script>
 <script type="module" src="duel-global.js?v=1"></script>
   <script src="media-lazy.js?v=1"></script>
+  <script src="score-card.js?v=1"></script>
   <script src="portal.js?v=1"></script>
 <script>
     function downloadFullPage() {
